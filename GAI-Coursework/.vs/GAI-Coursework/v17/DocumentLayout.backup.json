@@ -1,0 +1,139 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\oingra300\\Downloads\\GAI-Coursework\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|c:\\users\\oingra300\\downloads\\gai-coursework\\assets\\scripts\\do not change\\enemyagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\do not change\\enemyagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|c:\\users\\oingra300\\downloads\\gai-coursework\\assets\\scripts\\your code\\guardagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\your code\\guardagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|c:\\users\\oingra300\\downloads\\gai-coursework\\assets\\scripts\\your code\\leaderagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\your code\\leaderagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|c:\\users\\oingra300\\downloads\\gai-coursework\\assets\\scripts\\do not change\\gamedata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\do not change\\gamedata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|C:\\Users\\oingra300\\Downloads\\GAI-Coursework\\assets\\scripts\\your code\\allyagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\your code\\allyagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|C:\\Users\\oingra300\\Downloads\\GAI-Coursework\\assets\\scripts\\your code\\agentcreator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\your code\\agentcreator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|C:\\Users\\oingra300\\Downloads\\GAI-Coursework\\assets\\scripts\\your code\\references.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\your code\\references.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "EnemyAgent.cs",
+              "DocumentMoniker": "C:\\Users\\oingra300\\Downloads\\GAI-Coursework\\Assets\\Scripts\\DO NOT CHANGE\\EnemyAgent.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\DO NOT CHANGE\\EnemyAgent.cs",
+              "ToolTip": "C:\\Users\\oingra300\\Downloads\\GAI-Coursework\\Assets\\Scripts\\DO NOT CHANGE\\EnemyAgent.cs",
+              "RelativeToolTip": "Assets\\Scripts\\DO NOT CHANGE\\EnemyAgent.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-27T09:46:58.806Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "GameData.cs",
+              "DocumentMoniker": "C:\\Users\\oingra300\\Downloads\\GAI-Coursework\\Assets\\Scripts\\DO NOT CHANGE\\GameData.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\DO NOT CHANGE\\GameData.cs",
+              "ToolTip": "C:\\Users\\oingra300\\Downloads\\GAI-Coursework\\Assets\\Scripts\\DO NOT CHANGE\\GameData.cs",
+              "RelativeToolTip": "Assets\\Scripts\\DO NOT CHANGE\\GameData.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-27T09:27:07.082Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "GuardAgent.cs",
+              "DocumentMoniker": "C:\\Users\\oingra300\\Downloads\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\GuardAgent.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\YOUR CODE\\GuardAgent.cs",
+              "ToolTip": "C:\\Users\\oingra300\\Downloads\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\GuardAgent.cs",
+              "RelativeToolTip": "Assets\\Scripts\\YOUR CODE\\GuardAgent.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-27T09:25:09.606Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "LeaderAgent.cs",
+              "DocumentMoniker": "C:\\Users\\oingra300\\Downloads\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\LeaderAgent.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\YOUR CODE\\LeaderAgent.cs",
+              "ToolTip": "C:\\Users\\oingra300\\Downloads\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\LeaderAgent.cs",
+              "RelativeToolTip": "Assets\\Scripts\\YOUR CODE\\LeaderAgent.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-27T09:12:03.74Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "AgentCreator.cs",
+              "DocumentMoniker": "C:\\Users\\oingra300\\Downloads\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\AgentCreator.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\YOUR CODE\\AgentCreator.cs",
+              "ToolTip": "C:\\Users\\oingra300\\Downloads\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\AgentCreator.cs",
+              "RelativeToolTip": "Assets\\Scripts\\YOUR CODE\\AgentCreator.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-27T09:09:31.351Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "References.cs",
+              "DocumentMoniker": "C:\\Users\\oingra300\\Downloads\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\References.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\YOUR CODE\\References.cs",
+              "ToolTip": "C:\\Users\\oingra300\\Downloads\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\References.cs",
+              "RelativeToolTip": "Assets\\Scripts\\YOUR CODE\\References.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-27T09:09:25.847Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AllyAgent.cs",
+              "DocumentMoniker": "C:\\Users\\oingra300\\Downloads\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\AllyAgent.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\YOUR CODE\\AllyAgent.cs",
+              "ToolTip": "C:\\Users\\oingra300\\Downloads\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\AllyAgent.cs",
+              "RelativeToolTip": "Assets\\Scripts\\YOUR CODE\\AllyAgent.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-27T09:06:08.069Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
