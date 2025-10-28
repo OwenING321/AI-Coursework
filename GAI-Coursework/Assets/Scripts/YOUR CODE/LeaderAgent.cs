@@ -1,56 +1,91 @@
 using UnityEngine;
 
-public class LeaderAgent : AllyAgent
-{
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
 
+public class LeaderAgent : SteeringAgent
+{ 
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private Attack.AttackType attackType = Attack.AttackType.AllyGun;
+   private AllyAgent allyAgent;
     private Vector3 startPosition;
     private SteeringAgent nearestAlly;
+      private Transform allyPosition; 
     
    
     private int guardCount = 2;
     protected override void InitialiseFromAwake()
     {
         //Find the closest 2 allies and make them align with him
-
-        startPosition = transform.position;
-        Debug.Log("hi?");
+        allyPosition = transform;
+      //  startPosition = transform.position;
+        allyAgent = GetComponent<AllyAgent>();
         gameObject.AddComponent<SeekToMouse>();
 
     }
 
-
+    void Update()
+    {
+        UpdateDirection();
+    }
 
 
     void Start()
     {
-        CooperativeArbitration();
+       CooperativeArbitration();
     }
 
      protected override void CooperativeArbitration()
     {
 
-        if (!isGuard)
+        if (!allyAgent.isGuard)
         {
-            for (int activeGuards = 0; activeGuards <= guardCount; activeGuards++)
+            for (int activeGuards = 0; activeGuards < guardCount; activeGuards++)
             {
                 Debug.Log("Searching for Awesome");
                 nearestAlly = GetNearestAgent(transform.position, GameData.Instance.allies);//Finds the 2 closest allies to player
-                isGuard = true;
+                allyAgent.isGuard = true;
 
 
             }
         }
         base.CooperativeArbitration();
 
+        if (Input.GetKeyDown(KeyCode.Alpha1))
+        {
+            attackType = Attack.AttackType.Melee;
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha2))
+        {
+            attackType = Attack.AttackType.AllyGun;
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha3))
+        {
+            attackType = Attack.AttackType.Rocket;
+        }
+        if (Input.GetKey(KeyCode.Space))
+        {
+            if (attackType == Attack.AttackType.Rocket && GameData.Instance.AllyRocketsAvailable <= 0)
+            {
+                attackType = Attack.AttackType.AllyGun;
+            }
+
+            AttackWith(attackType);
+        }
 
     }
 
-
-
-    // Update is called once per frame
-    void Update()
+    protected override void UpdateDirection()
     {
-        
+        if (GetComponent<SeekToMouse>().enabled)
+        {
+            base.UpdateDirection();
+        }
+        else
+        {
+            var mouseInWorld = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            mouseInWorld.z = 0.0f;
+            transform.up = Vector3.Normalize(mouseInWorld - transform.position);
+        }
     }
+
+
 }
