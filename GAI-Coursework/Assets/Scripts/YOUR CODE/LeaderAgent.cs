@@ -1,7 +1,7 @@
 using UnityEngine;
 
 
-public class LeaderAgent : SteeringAgent
+public class LeaderAgent : AllyAgent
 { 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private Attack.AttackType attackType = Attack.AttackType.AllyGun;
@@ -16,7 +16,7 @@ public class LeaderAgent : SteeringAgent
     {
         //Find the closest 2 allies and make them align with him
         allyPosition = transform;
-      //  startPosition = transform.position;
+       startPosition = transform.position;
         allyAgent = GetComponent<AllyAgent>();
         gameObject.AddComponent<SeekToMouse>();
 

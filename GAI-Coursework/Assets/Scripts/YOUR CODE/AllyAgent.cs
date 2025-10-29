@@ -5,13 +5,16 @@ public class AllyAgent : SteeringAgent
 	
 	private Transform allyPosition;
     public bool isGuard = false;
+	public bool isCoward = false;
+	public bool isDefault = false;
 
 	
 	private AlignBehaviour alignBehaviour;
 	private FleeBehaviour fleeBehaviour;
-
+	public SteeringAgent nearestEnemyAgent;
+  
     
-    private enum AllyState {
+    public enum AllyState {
 
 		DEFAULT,
 		GUARD,
@@ -19,11 +22,15 @@ public class AllyAgent : SteeringAgent
 
 
 	}
+    public AllyState currentState = AllyState.DEFAULT;
+
+
     protected override void InitialiseFromAwake()
 	{
 		allyPosition = transform;
 		alignBehaviour = gameObject.AddComponent<AlignBehaviour>();
 		fleeBehaviour = gameObject.AddComponent<FleeBehaviour>();
+		isDefault = true;
        
 
         alignBehaviour.enabled = false;
@@ -33,49 +40,30 @@ public class AllyAgent : SteeringAgent
 	protected override void CooperativeArbitration()
 	{
 
-        AllyState allyState = AllyState.DEFAULT;
+        //Change Agent to GuardAgent?
 
-
-        if (isGuard)
-		{
-			allyState = AllyState.GUARD;
-			
-			Debug.Log(allyState);
-		}
-
-
-            //Change Agent to GuardAgent?
-
-            
-
-			switch (allyState)
-			{
-
-				case AllyState.DEFAULT:
-
-               
-                //Default Behaviour
-
-                break; 
-
-				case AllyState.GUARD:
-
-				alignBehaviour.enabled = true; //Align with Leader
-			
-
-                //Guard Behaviour
-                //	Align with 
+        switch (currentState)
+        {
+           
+            case AllyState.DEFAULT:
+                alignBehaviour.enabled = false;
+                fleeBehaviour.enabled = false;
                 break;
 
-				case AllyState.COWARD:
+            case AllyState.GUARD:
+                alignBehaviour.enabled = true;
+                fleeBehaviour.enabled = false;
+                break;
 
+            case AllyState.COWARD:
+               // Debug.Log("Am i Muted");
+                alignBehaviour.enabled = false;
                 fleeBehaviour.enabled = true;
-
                 break;
-                
-            }
-			
-		base.CooperativeArbitration();
+        }
+
+
+        base.CooperativeArbitration();
 
 	
 	}

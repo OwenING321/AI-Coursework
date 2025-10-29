@@ -10,7 +10,7 @@ public class AgentCreator
     {
 		typeof(LeaderAgent),
 		typeof(AllyAgent),
-		typeof(AllyAgent),
+		typeof(CowardAgent),
 		typeof(AllyAgent),
 		typeof(AllyAgent),
 		typeof(AllyAgent),
