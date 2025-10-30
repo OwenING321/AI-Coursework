@@ -5,24 +5,30 @@ public class AllyAgent : SteeringAgent
 	
 	private Transform allyPosition;
     public bool isGuard = false;
-	public bool isCoward = false;
 	public bool isDefault = false;
 
+	public bool isCoward = false;
 	
 	private AlignBehaviour alignBehaviour;
 	private FleeBehaviour fleeBehaviour;
+ //   private SearchBehaviour searchBehaviour;
+    public WanderBehaviour wanderBehaviour;
+
 	public SteeringAgent nearestEnemyAgent;
+
   
     
     public enum AllyState {
 
-		DEFAULT,
+		SEARCH,
+        ATTACK,
+        WANDER,
 		GUARD,
 		COWARD
 
 
 	}
-    public AllyState currentState = AllyState.DEFAULT;
+    public AllyState currentState = AllyState.SEARCH;
 
 
     protected override void InitialiseFromAwake()
@@ -30,35 +36,54 @@ public class AllyAgent : SteeringAgent
 		allyPosition = transform;
 		alignBehaviour = gameObject.AddComponent<AlignBehaviour>();
 		fleeBehaviour = gameObject.AddComponent<FleeBehaviour>();
-		isDefault = true;
-       
+        wanderBehaviour = gameObject.AddComponent<WanderBehaviour>();
 
+       // searchBehaviour = gameObject.AddComponent<SearchBehaviour>();
+
+        isDefault = true;
+
+        // searchBehaviour.enabled = false;
+        wanderBehaviour.enabled = false;
         alignBehaviour.enabled = false;
-		fleeBehaviour.enabled = false;
+        fleeBehaviour.enabled = false;
+		
     }
-	//Create a Finite State Machine, Default and then Guard Behaviour
+	
 	protected override void CooperativeArbitration()
 	{
 
-        //Change Agent to GuardAgent?
+        nearestEnemyAgent = GetNearestAgent(transform.position, GameData.Instance.enemies);
 
         switch (currentState)
         {
            
-            case AllyState.DEFAULT:
+            case AllyState.SEARCH:
+                
+              //  searchBehaviour.enabled = true;
                 alignBehaviour.enabled = false;
                 fleeBehaviour.enabled = false;
                 break;
 
             case AllyState.GUARD:
+                
+              //  searchBehaviour.enabled = false;
                 alignBehaviour.enabled = true;
                 fleeBehaviour.enabled = false;
                 break;
 
-            case AllyState.COWARD:
-               // Debug.Log("Am i Muted");
+            case AllyState.COWARD:  
+               
+               // searchBehaviour.enabled = false;
                 alignBehaviour.enabled = false;
-                fleeBehaviour.enabled = true;
+                
+                break;
+
+
+            case AllyState.ATTACK:
+             //   wanderBehaviour.enabled = false;
+              //  searchBehaviour.enabled = false;
+                alignBehaviour.enabled = false;
+                fleeBehaviour.enabled = false;
                 break;
         }
 
