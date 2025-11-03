@@ -19,7 +19,7 @@ public class WanderBehaviour : SteeringBehaviour
         
         wanderTarget = wanderTarget.normalized * circleRadius;
 
-        Vector3 circleCenter = steeringAgent.transform.position + steeringAgent.transform.forward * circleDistance;
+        Vector3 circleCenter = steeringAgent.transform.position + steeringAgent.transform.up * circleDistance;
 
         Vector3 randomoffset = Random.insideUnitCircle * jitter; 
 
@@ -29,9 +29,9 @@ public class WanderBehaviour : SteeringBehaviour
         Vector3 target = wanderTarget + circleCenter;
 
         Vector3 desiredVelocity = (target - steeringAgent.transform.position).normalized * SteeringAgent.MaxCurrentSpeed;
-        
 
-      
+        var test = desiredVelocity - steeringAgent.CurrentVelocity;
+       
         return desiredVelocity - steeringAgent.CurrentVelocity;
        
 

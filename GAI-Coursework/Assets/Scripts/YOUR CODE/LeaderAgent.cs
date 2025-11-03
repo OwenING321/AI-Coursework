@@ -1,53 +1,44 @@
+using Unity.PlasticSCM.Editor.WebApi;
 using UnityEngine;
 
 
-public class LeaderAgent : AllyAgent
+public class LeaderAgent : SteeringAgent
 { 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private Attack.AttackType attackType = Attack.AttackType.AllyGun;
    private AllyAgent allyAgent;
-    private Vector3 startPosition;
     private SteeringAgent nearestAlly;
-      private Transform allyPosition; 
-    
+      private Transform allyPosition;
+   
    
     private int guardCount = 2;
     protected override void InitialiseFromAwake()
     {
-        //Find the closest 2 allies and make them align with him
         allyPosition = transform;
-       startPosition = transform.position;
-        allyAgent = GetComponent<AllyAgent>();
-        gameObject.AddComponent<SeekToMouse>();
+        gameObject.AddComponent<SeekToMouse>();  //Currently working on maybe having states being initilised from the leader? ill need to think about it when im more in it.
+        //   allyAgent = gameObject.GetComponent<>();  
+        //   var guards = allyAgent.AllyState.
 
     }
-
-    void Update()
-    {
-        UpdateDirection();
-    }
-
-
-    void Start()
-    {
-       CooperativeArbitration();
-    }
-
      protected override void CooperativeArbitration()
     {
-
-        if (!allyAgent.isGuard)
-        {
-            for (int activeGuards = 0; activeGuards < guardCount; activeGuards++)
-            {
-                Debug.Log("Searching for Awesome");
-                nearestAlly = GetNearestAgent(transform.position, GameData.Instance.allies);//Finds the 2 closest allies to player
-                allyAgent.isGuard = true;
-
-
-            }
-        }
+       
         base.CooperativeArbitration();
+       
+         if (!allyAgent.isGuard)
+         {
+             for (int activeGuards = 0; activeGuards < guardCount; activeGuards++)
+             {
+                 Debug.Log("Searching for Awesome");
+                 nearestAlly = GetNearestAgent(transform.position, GameData.Instance.allies);//Finds the 2 closest allies to player
+
+                 allyAgent.currentState = AllyAgent.AllyState.GUARD;
+
+
+             }
+         }
+
+         
 
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
@@ -70,7 +61,15 @@ public class LeaderAgent : AllyAgent
 
             AttackWith(attackType);
         }
+        if (Input.GetMouseButtonDown(1))
+        {
+            SteeringVelocity = Vector3.zero;
+            CurrentVelocity = Vector3.zero;
+            var seekToMouse = GetComponent<SeekToMouse>();
+            seekToMouse.enabled = !seekToMouse.enabled;
+        }
 
+      
     }
 
     protected override void UpdateDirection()
@@ -86,6 +85,4 @@ public class LeaderAgent : AllyAgent
             transform.up = Vector3.Normalize(mouseInWorld - transform.position);
         }
     }
-
-
 }

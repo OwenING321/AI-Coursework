@@ -65,8 +65,9 @@ public class AllyAgent : SteeringAgent
                 break;
 
             case AllyState.GUARD:
-                
-              //  searchBehaviour.enabled = false;
+
+                //  searchBehaviour.enabled = false;
+                Debug.Log("No Way");
                 alignBehaviour.enabled = true;
                 fleeBehaviour.enabled = false;
                 break;

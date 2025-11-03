@@ -34,9 +34,7 @@ public class CowardAgent : AllyAgent
 
     protected override void CooperativeArbitration()
     {
-        Debug.Log("state timer " + stateTimer);
-        Debug.Log("Coward State " + currentPhase);
-        Debug.Log("Prime State " + currentState);
+   
 
         switch (currentState)
 

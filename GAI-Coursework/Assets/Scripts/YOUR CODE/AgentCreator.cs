@@ -9,19 +9,19 @@ public class AgentCreator
 	static public readonly Type[] AllySteeringAgentTypes = new Type[]
     {
 		typeof(LeaderAgent),
-		typeof(AllyAgent),
 		typeof(CowardAgent),
-		typeof(AllyAgent),
-		typeof(AllyAgent),
-		typeof(AllyAgent),
-		typeof(AllyAgent),
-		typeof(AllyAgent),
-		typeof(AllyAgent),
-		typeof(AllyAgent),
-		typeof(AllyAgent),
-		typeof(AllyAgent),
-		typeof(AllyAgent),
-		typeof(AllyAgent),
-		typeof(AllyAgent)
+		typeof(CowardAgent),
+		typeof(CowardAgent),
+		typeof(CowardAgent),
+		typeof(CowardAgent),
+		typeof(CowardAgent),
+		typeof(CowardAgent),
+		typeof(CowardAgent),
+		typeof(CowardAgent),
+		typeof(CowardAgent),
+		typeof(CowardAgent),
+		typeof(CowardAgent),
+		typeof(CowardAgent),
+		typeof(CowardAgent)
 	};
 }
