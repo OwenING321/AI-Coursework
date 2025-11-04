@@ -53,13 +53,15 @@ public abstract class SteeringAgent : MonoBehaviour
 		return nearestAgent;
 	}
 
-	/// <summary>
-	/// Limits the vector to the specified magnitude
-	/// </summary>
-	/// <param name="vector">Vector to limit</param>
-	/// <param name="magnitude">Amount to limit to</param>
-	/// <returns>New Vector that has been limited</returns>
-	public static Vector3 LimitVector(Vector3 vector, float magnitude)
+    
+
+    /// <summary>
+    /// Limits the vector to the specified magnitude
+    /// </summary>
+    /// <param name="vector">Vector to limit</param>
+    /// <param name="magnitude">Amount to limit to</param>
+    /// <returns>New Vector that has been limited</returns>
+    public static Vector3 LimitVector(Vector3 vector, float magnitude)
 	{
 		// This limits the velocity to max speed. sqrMagnitude is used rather than magnitude as in magnitude a square root must be computed which is a slow operation.
 		// By using sqrMagnitude and comparing with maxSpeed squared we can get around using the expensive square root operation.

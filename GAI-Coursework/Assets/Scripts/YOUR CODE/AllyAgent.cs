@@ -70,6 +70,7 @@ public class AllyAgent : SteeringAgent
                 Debug.Log("No Way");
                 alignBehaviour.enabled = true;
                 fleeBehaviour.enabled = false;
+                gameObject.AddComponent<SeekToMouse>();
                 break;
 
             case AllyState.COWARD:  
