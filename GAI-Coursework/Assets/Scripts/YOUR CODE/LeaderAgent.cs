@@ -14,7 +14,8 @@ public class LeaderAgent : SteeringAgent
     private SteeringAgent nearestAlly;
       private Transform allyPosition;
     private bool hasAssignedGuards = false;
-   
+
+    public static LeaderAgent Instance; 
    
     private int guardCount = 2;
     protected override void InitialiseFromAwake()
@@ -23,10 +24,7 @@ public class LeaderAgent : SteeringAgent
         gameObject.AddComponent<SeekToMouse>();
         hasAssignedGuards = false;
 
-         
 
-        //   allyAgent = gameObject.GetComponent<>();  
-        //   var guards = allyAgent.AllyState.
 
     }
 
@@ -55,29 +53,13 @@ public class LeaderAgent : SteeringAgent
 
         if (!hasAssignedGuards)
         {
-          
+                Instance = this; // I want to access Leader globally (MAINLY FOR HIS POSITION)
                 AssignGuards();
                 hasAssignedGuards = true;
-            
-           
 
         }
        
 
-
-        /* if (!allyAgent.isGuard)
-         {
-             for (int activeGuards = 0; activeGuards < guardCount; activeGuards++)
-             {
-                 Debug.Log("Searching for Awesome");
-                 nearestAlly = GetNearestAgent(transform.position, GameData.Instance.allies);//Finds the 2 closest allies to player
-
-                 allyAgent.currentState = AllyAgent.AllyState.GUARD;
-
-
-             }
-         }
-        */
 
 
         if (Input.GetKeyDown(KeyCode.Alpha1))
@@ -125,7 +107,7 @@ public class LeaderAgent : SteeringAgent
             transform.up = Vector3.Normalize(mouseInWorld - transform.position);
         }
     }
-    public static List<SteeringAgent> GetNearestAgents(Vector3 position, List<SteeringAgent> agents, int count, SteeringAgent excludeAgent = null) //Script for getting the nearest Agents
+    public static List<SteeringAgent> GetNearestAgents(Vector3 position, List<SteeringAgent> agents, int count, SteeringAgent thisAgent = null) 
     {
 
      
@@ -136,10 +118,10 @@ public class LeaderAgent : SteeringAgent
 
         foreach (var agent in agents)
         {
-            if (agent.Health >= 0f && agent != excludeAgent) //Check if closest agent isnt either dead and/or itself 
+            if (agent.Health >= 0f && agent != thisAgent) //Check if closest agent isnt either dead and/or itself 
             {
                 filteredAgents.Add(agent); //add the agents that made it past the check into a list
-                Debug.Log("Filtered agents count: " + filteredAgents.Count);
+                
             }
 
             filteredAgents.Sort((a, b) => ((a.transform.position - position).sqrMagnitude). // Compare 2 agents and calculate the distance to the leader
@@ -151,11 +133,7 @@ public class LeaderAgent : SteeringAgent
         {
             nearestAgents.Add(filteredAgents[i]); //add the closest filtered agenrs to nearest list
         }
-        foreach (var agent in nearestAgents)
-        {
-            Debug.Log("Nearest agent: " + agent.name + " at " + agent.transform.position);
-        }
-
+      
         return nearestAgents;
 
 

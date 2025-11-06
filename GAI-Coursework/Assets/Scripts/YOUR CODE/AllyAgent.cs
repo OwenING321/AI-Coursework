@@ -67,17 +67,30 @@ public class AllyAgent : SteeringAgent
             case AllyState.GUARD:
 
                 //  searchBehaviour.enabled = false;
-                Debug.Log("No Way");
+              
                 alignBehaviour.enabled = true;
-                fleeBehaviour.enabled = false;
-                gameObject.AddComponent<SeekToMouse>();
+                fleeBehaviour.enabled = false; 
+                
+              if (GetComponent<AlignBehaviour>() == null) { 
+                gameObject.AddComponent<AlignBehaviour>();
+                }
+
+                if (GetComponent<SeperationScript>() == null)
+                {
+                    gameObject.AddComponent<SeperationScript>();
+                }
+
+
                 break;
 
             case AllyState.COWARD:  
                
                // searchBehaviour.enabled = false;
                 alignBehaviour.enabled = false;
-                
+                if (GetComponent<SeperationScript>() == null)
+                {
+                    gameObject.AddComponent<SeperationScript>();
+                }
                 break;
 
 

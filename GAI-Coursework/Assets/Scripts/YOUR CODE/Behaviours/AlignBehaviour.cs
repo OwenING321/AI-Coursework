@@ -1,16 +1,35 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
-public class AlignBehaviour : MonoBehaviour
+public class AlignBehaviour : SteeringBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    protected float leaderRadius = 10.0f; //Added arival method so the Guards arent hidden behind the leader
 
-    // Update is called once per frame
-    void Update()
+    protected float guardRadius = 1.0f;
+
+    public override Vector3 UpdateBehaviour(SteeringAgent steeringAgent)
     {
-        
+
+        Vector3 leaderPosition = LeaderAgent.Instance.transform.position;
+
+        Debug.Log(leaderPosition);
+        // Get the desired velocity for seek and limit to maxSpeed
+        desiredVelocity = Vector3.Normalize(leaderPosition - transform.position) * SteeringAgent.MaxCurrentSpeed;
+
+        float distance = (leaderPosition - transform.position).magnitude;
+
+        if (distance < leaderRadius)
+        {
+            desiredVelocity *= SteeringAgent.MaxCurrentSpeed * (distance / leaderRadius);
+        }
+        else
+        {
+            desiredVelocity *= SteeringAgent.MaxCurrentSpeed;
+        }
+        // Calculate steering velocity
+        steeringVelocity = desiredVelocity - steeringAgent.CurrentVelocity;
+        return steeringVelocity;
+
+
     }
 }

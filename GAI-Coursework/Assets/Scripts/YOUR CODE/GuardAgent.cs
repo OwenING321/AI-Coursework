@@ -23,6 +23,6 @@ public class GuardAgent : AllyAgent
     // Update is called once per frame
     void Update()
     {
-        
+        //if (leader != null) { Align, if not, coward?)
     }
 }

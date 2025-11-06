@@ -87,6 +87,7 @@
     <Compile Include="Assets\Scripts\DO NOT CHANGE\GameData.cs" />
     <Compile Include="Assets\Scripts\YOUR CODE\Behaviours\AlignBehaviour.cs" />
     <Compile Include="Assets\Scripts\DO NOT CHANGE\EnemyFleeRocketBehaviour.cs" />
+    <Compile Include="Assets\Scripts\YOUR CODE\Behaviours\SeperationScript.cs" />
     <Compile Include="Assets\Scripts\YOUR CODE\AllyAgent.cs" />
   </ItemGroup>
   <ItemGroup>

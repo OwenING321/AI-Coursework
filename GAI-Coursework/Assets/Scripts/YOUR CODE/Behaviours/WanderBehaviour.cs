@@ -15,7 +15,7 @@ public class WanderBehaviour : SteeringBehaviour
 
     public override Vector3 UpdateBehaviour(SteeringAgent steeringAgent)
     {
-        var AllySteeringAgent = steeringAgent as AllyAgent;
+       var AllySteeringAgent = steeringAgent as AllyAgent;
         
         wanderTarget = wanderTarget.normalized * circleRadius;
 
