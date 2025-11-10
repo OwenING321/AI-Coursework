@@ -21,6 +21,7 @@ public class CowardAgent : AllyAgent
     private float fleeDuration = 3f;
     private float wanderDuration = 5f;
     private bool shouldFlee = false;
+    public float distanceUntilRun = 15f;
     protected override void InitialiseFromAwake()
     {
 
@@ -46,7 +47,7 @@ public class CowardAgent : AllyAgent
                 fleeBehaviour.enabled = false;
                 
 
-                if (nearestEnemyAgent != null && (nearestEnemyAgent.transform.position - transform.position).magnitude <= 25.0f)
+                if (nearestEnemyAgent != null && (nearestEnemyAgent.transform.position - transform.position).magnitude <= distanceUntilRun)
                 {
                     if (!hasFled)
                     {

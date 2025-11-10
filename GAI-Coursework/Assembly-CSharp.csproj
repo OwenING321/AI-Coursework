@@ -89,6 +89,7 @@
     <Compile Include="Assets\Scripts\DO NOT CHANGE\EnemyFleeRocketBehaviour.cs" />
     <Compile Include="Assets\Scripts\YOUR CODE\Behaviours\SeperationScript.cs" />
     <Compile Include="Assets\Scripts\YOUR CODE\AllyAgent.cs" />
+    <Compile Include="Assets\Scripts\YOUR CODE\GuardShooting.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\Resources\Mobile-VertexColorLit.shader" />

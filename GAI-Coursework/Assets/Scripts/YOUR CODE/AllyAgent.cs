@@ -13,8 +13,9 @@ public class AllyAgent : SteeringAgent
 	private FleeBehaviour fleeBehaviour;
  //   private SearchBehaviour searchBehaviour;
     public WanderBehaviour wanderBehaviour;
-
+    //private GuardAgent guardAgent;
 	public SteeringAgent nearestEnemyAgent;
+    private GuardShooting guardShooting;
 
   
     
@@ -37,6 +38,8 @@ public class AllyAgent : SteeringAgent
 		alignBehaviour = gameObject.AddComponent<AlignBehaviour>();
 		fleeBehaviour = gameObject.AddComponent<FleeBehaviour>();
         wanderBehaviour = gameObject.AddComponent<WanderBehaviour>();
+        guardShooting = gameObject.AddComponent<GuardShooting>();
+      //  guardAgent = gameObject.AddComponent<GuardAgent>();
 
        // searchBehaviour = gameObject.AddComponent<SearchBehaviour>();
 
@@ -46,7 +49,8 @@ public class AllyAgent : SteeringAgent
         wanderBehaviour.enabled = false;
         alignBehaviour.enabled = false;
         fleeBehaviour.enabled = false;
-		
+		guardShooting.enabled = false;
+       // guardAgent.enabled = false;
     }
 	
 	protected override void CooperativeArbitration()
@@ -69,23 +73,30 @@ public class AllyAgent : SteeringAgent
                 //  searchBehaviour.enabled = false;
               
                 alignBehaviour.enabled = true;
-                fleeBehaviour.enabled = false; 
+                fleeBehaviour.enabled = false;
                 
-              if (GetComponent<AlignBehaviour>() == null) { 
+
+                if (GetComponent<AlignBehaviour>() == null) { 
                 gameObject.AddComponent<AlignBehaviour>();
+                }
+
+                if (GetComponent<GuardAgent>() == null)
+                {
+                    gameObject.AddComponent<GuardAgent>();
                 }
 
                 if (GetComponent<SeperationScript>() == null)
                 {
                     gameObject.AddComponent<SeperationScript>();
-                }
+                }   
 
+            
 
                 break;
 
             case AllyState.COWARD:  
                
-               // searchBehaviour.enabled = false;
+                
                 alignBehaviour.enabled = false;
                 if (GetComponent<SeperationScript>() == null)
                 {

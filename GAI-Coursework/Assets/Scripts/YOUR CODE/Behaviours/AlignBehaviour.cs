@@ -12,7 +12,6 @@ public class AlignBehaviour : SteeringBehaviour
 
         Vector3 leaderPosition = LeaderAgent.Instance.transform.position;
 
-        Debug.Log(leaderPosition);
         // Get the desired velocity for seek and limit to maxSpeed
         desiredVelocity = Vector3.Normalize(leaderPosition - transform.position) * SteeringAgent.MaxCurrentSpeed;
 
@@ -29,6 +28,7 @@ public class AlignBehaviour : SteeringBehaviour
         // Calculate steering velocity
         steeringVelocity = desiredVelocity - steeringAgent.CurrentVelocity;
         return steeringVelocity;
+
 
 
     }
