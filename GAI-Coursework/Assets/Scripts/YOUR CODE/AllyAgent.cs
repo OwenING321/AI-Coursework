@@ -1,123 +1,126 @@
 using UnityEngine;
 
+
 public class AllyAgent : SteeringAgent
 {
-	
-	private Transform allyPosition;
+    private Transform allyPosition;
     public bool isGuard = false;
-	public bool isDefault = false;
+    public bool isDefault = false;
+    public bool isCoward = false;
 
-	public bool isCoward = false;
-	
-	private AlignBehaviour alignBehaviour;
-	private FleeBehaviour fleeBehaviour;
- //   private SearchBehaviour searchBehaviour;
+    private AlignBehaviour alignBehaviour;
+    private FleeBehaviour fleeBehaviour;
     public WanderBehaviour wanderBehaviour;
-    //private GuardAgent guardAgent;
-	public SteeringAgent nearestEnemyAgent;
-    private GuardShooting guardShooting;
+    private GuardAgent guardAgent;
+    public SteeringAgent nearestEnemyAgent;
+    private SeperationScript seperationScript;
+    private CowardAgent cowardAgent;
 
-  
-    
-    public enum AllyState {
-
-		SEARCH,
+    public enum AllyState
+    {
+        SEARCH,
         ATTACK,
         WANDER,
-		GUARD,
-		COWARD
+        GUARD,
+        COWARD
+    }
 
-
-	}
     public AllyState currentState = AllyState.SEARCH;
 
-
     protected override void InitialiseFromAwake()
-	{
-		allyPosition = transform;
-		alignBehaviour = gameObject.AddComponent<AlignBehaviour>();
-		fleeBehaviour = gameObject.AddComponent<FleeBehaviour>();
-        wanderBehaviour = gameObject.AddComponent<WanderBehaviour>();
-        guardShooting = gameObject.AddComponent<GuardShooting>();
-      //  guardAgent = gameObject.AddComponent<GuardAgent>();
-
-       // searchBehaviour = gameObject.AddComponent<SearchBehaviour>();
-
+    {
+        allyPosition = transform;
         isDefault = true;
-
-        // searchBehaviour.enabled = false;
-        wanderBehaviour.enabled = false;
-        alignBehaviour.enabled = false;
-        fleeBehaviour.enabled = false;
-		guardShooting.enabled = false;
-       // guardAgent.enabled = false;
     }
-	
-	protected override void CooperativeArbitration()
-	{
 
+    protected override void CooperativeArbitration()
+    {
         nearestEnemyAgent = GetNearestAgent(transform.position, GameData.Instance.enemies);
 
         switch (currentState)
         {
-           
             case AllyState.SEARCH:
+                //  enable behaviors for SEARCH state
                 
-              //  searchBehaviour.enabled = true;
-                alignBehaviour.enabled = false;
-                fleeBehaviour.enabled = false;
+                if (alignBehaviour != null)
+                {
+                    alignBehaviour.enabled = false;
+                }
+
+                if (fleeBehaviour != null)
+                {
+                    fleeBehaviour.enabled = false;
+                }
                 break;
 
             case AllyState.GUARD:
+                // Initialize and enable behaviors for GUARD state
 
-                //  searchBehaviour.enabled = false;
-              
+                if (guardAgent == null)
+               {
+                   guardAgent = gameObject.AddComponent<GuardAgent>();
+                }
+                guardAgent.enabled = true;
+
+                if (alignBehaviour == null)
+                {
+                    alignBehaviour = gameObject.AddComponent<AlignBehaviour>();
+                }
                 alignBehaviour.enabled = true;
-                fleeBehaviour.enabled = false;
-                
 
-                if (GetComponent<AlignBehaviour>() == null) { 
-                gameObject.AddComponent<AlignBehaviour>();
-                }
-
-                if (GetComponent<GuardAgent>() == null)
+                if (seperationScript == null)
                 {
-                    gameObject.AddComponent<GuardAgent>();
+                    seperationScript = gameObject.AddComponent<SeperationScript>();
                 }
-
-                if (GetComponent<SeperationScript>() == null)
-                {
-                    gameObject.AddComponent<SeperationScript>();
-                }   
-
-            
+                seperationScript.enabled = true;
 
                 break;
 
-            case AllyState.COWARD:  
-               
-                
-                alignBehaviour.enabled = false;
-                if (GetComponent<SeperationScript>() == null)
+
+            case AllyState.COWARD:
+                // Initialize and enable behaviors for COWARD state
+                if (seperationScript == null)
                 {
-                    gameObject.AddComponent<SeperationScript>();
+                    seperationScript = gameObject.AddComponent<SeperationScript>();
+                }
+                seperationScript.enabled = true;
+
+                if (cowardAgent == null)
+                {
+                    cowardAgent = gameObject.AddComponent<CowardAgent>();
+                }
+                cowardAgent.enabled = true;
+
+
+
+                if (alignBehaviour != null)
+                {
+                    alignBehaviour.enabled = false;
                 }
                 break;
-
 
             case AllyState.ATTACK:
-             //   wanderBehaviour.enabled = false;
-              //  searchBehaviour.enabled = false;
-                alignBehaviour.enabled = false;
-                fleeBehaviour.enabled = false;
+                // Initialize and enable behaviors for ATTACK state
+                if (fleeBehaviour == null)
+                {
+                    fleeBehaviour = gameObject.AddComponent<FleeBehaviour>();
+                }
+                fleeBehaviour.enabled = true;
+
+                if (alignBehaviour != null)
+                {
+                    alignBehaviour.enabled = false;
+                }
+
+                if (wanderBehaviour != null)
+                {
+                    wanderBehaviour.enabled = false;
+                }
                 break;
+
+            
         }
 
-
         base.CooperativeArbitration();
-
-	
-	}
-
-	
+    }
 }

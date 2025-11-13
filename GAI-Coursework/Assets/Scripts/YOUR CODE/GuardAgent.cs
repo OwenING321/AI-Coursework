@@ -1,79 +1,44 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UIElements;
 
-public class GuardAgent : AllyAgent
+public class GuardAgent: MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-
-    private AlignBehaviour alignBehaviour;
+    private AllyAgent allyAgent;
     private float distanceToShoot = 10f;
-    private Attack.AttackType attackType = Attack.AttackType.AllyGun;
-    private bool inDistance = false;
+    private float distanceToLook = 15f;
 
-    protected override void InitialiseFromAwake()
+    public bool IsAimingEnemy { get; private set; }
+
+    void Awake()
     {
-        inDistance = false;
-
+        allyAgent = GetComponent<AllyAgent>();
     }
 
-    void Start()
+    void LateUpdate()
     {
-        Debug.Log("Hi?");
-    }
+        IsAimingEnemy = false;
 
-    private void Update()
-    {
-        if (inDistance)
+        if (allyAgent.nearestEnemyAgent == null) return;
+
+        float distance = Vector3.Distance(transform.position, allyAgent.nearestEnemyAgent.transform.position);
+
+        if (distance <= distanceToLook)
         {
-            Vector3 directionToEnemy = nearestEnemyAgent.transform.position - transform.position;
+            IsAimingEnemy = true;
 
-            if (directionToEnemy.sqrMagnitude > 0.01f)
+            Vector3 directionToEnemy = (allyAgent.nearestEnemyAgent.transform.position - transform.position).normalized;
+            float angle = Mathf.Atan2(directionToEnemy.y, directionToEnemy.x) * Mathf.Rad2Deg;
+            transform.rotation = Quaternion.Euler(0, 0, angle - 90);
+
+            if (distance <= distanceToShoot)
             {
-                // Align the guard to face the enemy
-                SetTargetDirection(directionToEnemy.normalized);
-                Debug.Log("Set target direction");
+                if (GameData.Instance.AllyRocketsAvailable > 0)
+                    allyAgent.AttackWith(Attack.AttackType.Rocket);
+                else
+                    allyAgent.AttackWith(Attack.AttackType.AllyGun);
             }
-
         }
     }
 
-    protected override void CooperativeArbitration()
-    {
-        //This script should be attached only when the guards are selected.
-        base.CooperativeArbitration();
-
-        if (nearestEnemyAgent != null && (nearestEnemyAgent.transform.position - transform.position).magnitude <= distanceToShoot)
-        {
-            inDistance = true; //Look at enemy
-
-            Debug.Log("WWW");
-            
-            if(GameData.Instance.AllyRocketsAvailable > 0)  //When in range shoot rockets, if no rockets, shoot gun.  
-            {
-                attackType = Attack.AttackType.Rocket;
-                AttackWith(Attack.AttackType.Rocket);
-            }
-            else { attackType = Attack.AttackType.AllyGun; AttackWith(Attack.AttackType.AllyGun); }
-
-
-                              
-
-
-
-
-        }
-        else { inDistance = false; }
-
-           
-
-    }
-
-    public void SetTargetDirection(Vector3 direction)
-    {
-        if (direction.sqrMagnitude > 0.01f)
-        {
-           direction = direction.normalized;
-        }
-    }
-    
 }

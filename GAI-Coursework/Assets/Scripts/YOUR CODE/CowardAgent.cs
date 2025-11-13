@@ -3,120 +3,74 @@ using System.Collections;
 using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
 
-public class CowardAgent : AllyAgent
+public class CowardAgent : MonoBehaviour
 {
+    private AllyAgent allyAgent;
     private FleeBehaviour fleeBehaviour;
-    public bool hasFled = false;
+    private WanderBehaviour wanderBehaviour;
 
-    public enum CowardState
-    {
-        FLEEING,
-        WANDERING,
-       
-    }
-
-    private CowardState currentPhase;
-
+    private bool hasFled = false;
     private float stateTimer = 0f;
     private float fleeDuration = 3f;
     private float wanderDuration = 5f;
-    private bool shouldFlee = false;
     public float distanceUntilRun = 15f;
-    protected override void InitialiseFromAwake()
+
+    private enum CowardState
+    { 
+      FLEEING,
+      WANDERING 
+    }
+    private CowardState currentPhase;
+
+    void Awake()
     {
-
-        base.InitialiseFromAwake();
+        allyAgent = GetComponent<AllyAgent>();
         fleeBehaviour = GetComponent<FleeBehaviour>();
-        currentState = AllyState.SEARCH; // Start Searching for enemies
-        var renderer = GetComponent<SpriteRenderer>();
-
-
+        wanderBehaviour = GetComponent<WanderBehaviour>();
     }
 
-    protected override void CooperativeArbitration()
+    void LateUpdate()
     {
-   
+        if (allyAgent.nearestEnemyAgent == null) return;
 
-        switch (currentState)
+        float distance = Vector3.Distance(transform.position, allyAgent.nearestEnemyAgent.transform.position);
 
-          
+        if (distance <= distanceUntilRun && !hasFled)
         {
-            case AllyState.SEARCH:
-
-                wanderBehaviour.enabled = false;
-                fleeBehaviour.enabled = false;
-                
-
-                if (nearestEnemyAgent != null && (nearestEnemyAgent.transform.position - transform.position).magnitude <= distanceUntilRun)
-                {
-                    if (!hasFled)
-                    {
-                        int randomChanceofRunning = Random.Range(0, 100);
-                        if (randomChanceofRunning > 10)
-                        {
-                            currentState = AllyState.COWARD;
-                            currentPhase = CowardState.FLEEING;
-                            stateTimer = fleeDuration;
-                            hasFled = true;
-                        }
-                    }
-                }
-
-                break;
-
-
-            case AllyState.COWARD:
-                switch (currentPhase)
-                {
-
-                    case CowardState.FLEEING:
-                        wanderBehaviour.enabled = false;
-                        fleeBehaviour.enabled = true;
-
-                        stateTimer -= Time.deltaTime;
-                        if (stateTimer <= 0)
-                        {
-                            currentPhase = CowardState.WANDERING;
-                            stateTimer = wanderDuration;
-                        }
-
-                    break;
-
-                    case CowardState.WANDERING:
-
-                        wanderBehaviour.enabled = true;
-                        fleeBehaviour.enabled = false;
-
-                        stateTimer -= Time.deltaTime;
-                        
-                        if (stateTimer <= 0)
-                        {
-                            GetComponent<Renderer>().sortingOrder = 5;
-
-                            wanderBehaviour.enabled = false;
-                            
-                            currentState = AllyState.SEARCH;
-
-                        }
-
-                    break;
-
-
-                }
-                break;
-           
-
-                
+            if (Random.Range(0, 100) > 10)
+            {
+                currentPhase = CowardState.FLEEING;
+                stateTimer = fleeDuration;
+                hasFled = true;
+            }
         }
 
-      
-        base.CooperativeArbitration();
+        switch (currentPhase)
+        {
+            case CowardState.FLEEING:
+                fleeBehaviour.enabled = true;
+                wanderBehaviour.enabled = false;
+                stateTimer -= Time.deltaTime;
+                if (stateTimer <= 0)
+                {
+                    currentPhase = CowardState.WANDERING;
+                    stateTimer = wanderDuration;
+                }
+                break;
+
+            case CowardState.WANDERING:
+                fleeBehaviour.enabled = false;
+                wanderBehaviour.enabled = true;
+                stateTimer -= Time.deltaTime;
+                if (stateTimer <= 0)
+                {
+                    wanderBehaviour.enabled = false;
+                    hasFled = false;
+                }
+                break;
+        }
     }
-
-
 }
- 
 
- 
 
 

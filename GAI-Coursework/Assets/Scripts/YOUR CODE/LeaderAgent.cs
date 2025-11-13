@@ -14,6 +14,7 @@ public class LeaderAgent : SteeringAgent
     private SteeringAgent nearestAlly;
       private Transform allyPosition;
     private bool hasAssignedGuards = false;
+    private bool hasAssignedCowards = false;
 
     public static LeaderAgent Instance; 
    
@@ -23,15 +24,15 @@ public class LeaderAgent : SteeringAgent
         allyPosition = transform;
         gameObject.AddComponent<SeekToMouse>();
         hasAssignedGuards = false;
-
+        hasAssignedCowards = false;
 
 
     }
-
+    // THE LEADER ASSIGNS ALL ROLES
     private void AssignGuards()
     {
         var guards = GetNearestAgents(transform.position, GameData.Instance.allies, 2, this); //Get the 2 nearst Guards
-        Debug.Log("Guard: " + guards + " at position " + transform.position);
+        
 
         foreach (var guard in guards)
         {
@@ -41,12 +42,31 @@ public class LeaderAgent : SteeringAgent
 
             ally.isGuard = true;
             ally.currentState = AllyAgent.AllyState.GUARD;
+  
+        }
 
+    }
+
+    private void AssignCowards()
+    {
+        
+
+        var cowards = GetFurthestAgents(transform.position, GameData.Instance.allies, 3, this); //Get the 2 furthest Cowards
+
+        Debug.Log("Coward: " + cowards + " at position " + transform.position);
+
+        foreach (var coward in cowards)
+        {
+
+            AllyAgent ally = coward as AllyAgent;
+
+            ally.isCoward = true;
+            ally.currentState = AllyAgent.AllyState.COWARD;
 
         }
 
     }
-     protected override void CooperativeArbitration()
+    protected override void CooperativeArbitration()
     {
        
         base.CooperativeArbitration();
@@ -55,10 +75,15 @@ public class LeaderAgent : SteeringAgent
         {
                 Instance = this; // I want to access Leader globally (MAINLY FOR HIS POSITION)
                 AssignGuards();
-                hasAssignedGuards = true;
+            hasAssignedGuards = true;
 
         }
        
+        if (!hasAssignedCowards)
+        {
+            AssignCowards();
+            hasAssignedCowards = true;
+        }
 
 
 
@@ -140,4 +165,38 @@ public class LeaderAgent : SteeringAgent
     
     }
 
+    // THEN I WANT TO CREATE A GET FURTHERST AGENT THING TO MAKE COWARDS -- EVERYONE SHOULD BE ALLYAGENT TO BEGIN WITH
+    public static List<SteeringAgent> GetFurthestAgents(Vector3 position, List<SteeringAgent> agents, int count, SteeringAgent thisAgent = null)
+    {
+
+
+        List<SteeringAgent> filteredAgents = new List<SteeringAgent>();
+        List<SteeringAgent> furthestAgents = new List<SteeringAgent>();
+
+        Debug.Log("Filtered agents");
+
+        foreach (var agent in agents)
+        {
+            if (agent.Health >= 0f && agent != thisAgent) //Check if furthest agent isnt either dead and/or itself 
+            {
+                filteredAgents.Add(agent); //add the agents that made it past the check into a list
+
+            }
+
+            filteredAgents.Sort((a, b) => ((a.transform.position - position).sqrMagnitude). // Compare 2 agents and calculate the distance to the leader
+            CompareTo((b.transform.position - position).sqrMagnitude));
+
+        }
+
+        for (int i = 0; i < Mathf.Min(count, filteredAgents.Count); i++) // Adds the last agents from the filitered list
+        {
+            int index = filteredAgents.Count - 1 - i;
+            furthestAgents.Add(filteredAgents[index]); //add the closest filtered agenrs to nearest list
+        }
+
+        return furthestAgents;
+
+
+
+    }
 }
