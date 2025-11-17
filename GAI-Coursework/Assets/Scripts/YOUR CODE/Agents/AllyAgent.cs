@@ -107,17 +107,8 @@ public class AllyAgent : SteeringAgent
             case AllyState.ATTACK:
                 // Initialize and enable behaviors for ATTACK state
 
-                //Stop Fleeing
-                if (isCoward)
-                {
-                    Debug.Log("how did i get here");
-
-                }
-
-                if (fleeBehaviour == null)
-                {
-                    fleeBehaviour = gameObject.AddComponent<FleeBehaviour>();
-                }
+             
+               
                 fleeBehaviour.enabled = true;
 
                 if (alignBehaviour != null)
@@ -129,6 +120,21 @@ public class AllyAgent : SteeringAgent
                 {
                     wanderBehaviour.enabled = false;
                 }
+
+                //Stop Fleeing
+                if (isCoward) // These bool flags represent the roles assigned by the LeaderAgent
+                {
+                    int randomChance = Random.Range(0, 100);
+                    if (randomChance < 10) 
+                    {
+                   
+                        currentState = AllyState.COWARD;
+                    }
+                    
+                        
+
+                }
+
                 break;
 
             

@@ -29,76 +29,123 @@ public class CowardAgent : MonoBehaviour
         allyAgent = GetComponent<AllyAgent>();
         fleeBehaviour = GetComponent<FleeBehaviour>();
         wanderBehaviour = GetComponent<WanderBehaviour>();
+        wanderBehaviour.enabled = false;
+        searchBehaviour.enabled = false;
+        fleeBehaviour.enabled = false;
     }
-    
-        void Update()
+
+    void Update()
     {
-        if (allyAgent.nearestEnemyAgent == null) { 
-        currentPhase = CowardState.SEARCHING;
-        
-        };
+        if (allyAgent.nearestEnemyAgent == null)
+        {
+            return;
+        }
 
         float distance = Vector3.Distance(transform.position, allyAgent.nearestEnemyAgent.transform.position);
-        Debug.Log("distance " + distance + " distance Until you can run " + distanceUntilRun);
-        Debug.Log("Current State" + currentPhase);
 
-        if (distance >= distanceUntilRun && !hasFled || allyAgent.nearestEnemyAgent == null)
-        {
-           currentPhase = CowardState.SEARCHING;
-        }
+        Debug.Log($"Current State: {currentPhase}, Timer: {stateTimer}");
 
-        if (distance <= distanceUntilRun && !hasFled) // && Random chance was hit?)
-        {
-         
-                currentPhase = CowardState.FLEEING;
-                stateTimer = fleeDuration;
-                hasFled = true;
-           
 
-        }
+
 
         switch (currentPhase)
         {
 
             case CowardState.SEARCHING:
 
-                if (searchBehaviour != null)
+               
+               DisableBehaviours();
+                Search();
+
+                if (distance <= distanceUntilRun && !hasFled)
                 {
-                    searchBehaviour = gameObject.AddComponent<OSearchBehaviour>(); //If not close enough, search
+                    currentPhase = CowardState.FLEEING;
+                    stateTimer = fleeDuration;
+                    hasFled = true;
                 }
-                searchBehaviour.enabled = true;
-
-
                 break;
 
             case CowardState.FLEEING:
 
-                searchBehaviour.enabled = false;
-                fleeBehaviour.enabled = true;
-                wanderBehaviour.enabled = false;
+                DisableBehaviours();
+                Flee(); 
+
                 stateTimer -= Time.deltaTime;
-                Debug.Log("State Timer " + stateTimer);
+                Debug.Log($"Flee Timer: {stateTimer}");
 
                 if (stateTimer <= 0)
                 {
+
                     currentPhase = CowardState.WANDERING;
                     stateTimer = wanderDuration;
                 }
+
                 break;
 
             case CowardState.WANDERING:
-                fleeBehaviour.enabled = false;
-                wanderBehaviour.enabled = true;
+               
+
+              DisableBehaviours();
+                Wander();
+
+                Debug.Log($"Wander Timer: {stateTimer}");
                 stateTimer -= Time.deltaTime;
+
                 if (stateTimer <= 0)
                 {
                     wanderBehaviour.enabled = false;
                     hasFled = false;
-
+                    currentPhase = CowardState.SEARCHING;
                 }
+
                 break;
         }
 
+    }
+
+
+    private void DisableBehaviours()
+    {
+        if (searchBehaviour != null) searchBehaviour.enabled = false;
+        if (fleeBehaviour != null) fleeBehaviour.enabled = false;
+        if (wanderBehaviour != null) wanderBehaviour.enabled = false;
+    }
+
+    private void Search() { 
+
+        if (searchBehaviour == null)
+        {
+            searchBehaviour = gameObject.AddComponent<OSearchBehaviour>(); 
+        }
+        searchBehaviour.enabled = true;
+
+    }
+
+    private void Flee()
+    {
+
+        if (fleeBehaviour == null)
+        {
+            fleeBehaviour = gameObject.AddComponent<FleeBehaviour>();
+        }
+        fleeBehaviour.enabled = true;
+        
+       
+
+      
+    }
+
+    private void Wander()
+    {
+
+        if (wanderBehaviour == null)
+        {
+            wanderBehaviour = gameObject.AddComponent<WanderBehaviour>();
+        }
+        wanderBehaviour.enabled = true;
+
+
+     
     }
 }
 

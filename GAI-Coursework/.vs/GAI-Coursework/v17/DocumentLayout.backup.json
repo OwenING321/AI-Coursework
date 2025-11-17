@@ -3,35 +3,39 @@
   "WorkspaceRootPath": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\assets\\scripts\\your code\\agents\\cowardagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\your code\\agents\\cowardagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\assets\\scripts\\your code\\agents\\allyagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\your code\\agents\\allyagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\assets\\scripts\\your code\\agents\\leaderagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\your code\\agents\\leaderagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|c:\\users\\oingra300\\documents\\github\\ai-coursework\\gai-coursework\\assets\\scripts\\your code\\behaviours\\attackbehaviour.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\your code\\behaviours\\attackbehaviour.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|c:\\users\\oingra300\\documents\\github\\ai-coursework\\gai-coursework\\assets\\scripts\\your code\\agents\\allyagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\your code\\agents\\allyagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\assets\\scripts\\testingvariables.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\testingvariables.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|c:\\users\\oingra300\\documents\\github\\ai-coursework\\gai-coursework\\assets\\scripts\\your code\\agents\\cowardagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\your code\\agents\\cowardagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|c:\\users\\oingra300\\documents\\github\\ai-coursework\\gai-coursework\\assets\\scripts\\your code\\agents\\searchbehaviour.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\your code\\agents\\searchbehaviour.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|c:\\users\\oingra300\\documents\\github\\ai-coursework\\gai-coursework\\assets\\scripts\\your code\\agents\\leaderagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\your code\\agents\\leaderagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|c:\\users\\oingra300\\documents\\github\\ai-coursework\\gai-coursework\\assets\\scripts\\do not change\\attackmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\assets\\scripts\\do not change\\attackmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\do not change\\attackmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\assets\\scripts\\your code\\cowardagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:assets\\scripts\\your code\\cowardagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|c:\\users\\oingra300\\documents\\github\\ai-coursework\\gai-coursework\\assets\\scripts\\do not change\\attack.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\assets\\scripts\\do not change\\attack.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\do not change\\attack.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|c:\\users\\oingra300\\documents\\github\\ai-coursework\\gai-coursework\\assets\\scripts\\your code\\agents\\guardagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\assets\\scripts\\your code\\agents\\guardagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\your code\\agents\\guardagent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -41,10 +45,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\assets\\scripts\\do not change\\agentsmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\do not change\\agentsmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\assets\\scripts\\testingvariables.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\testingvariables.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{6DD2562E-24FE-902C-E46B-CA900713A106}|Assembly-CSharp.csproj|C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\assets\\scripts\\your code\\agentcreator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -110,89 +110,24 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 6,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "CowardAgent.cs",
-              "DocumentMoniker": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\Agents\\CowardAgent.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\YOUR CODE\\Agents\\CowardAgent.cs",
-              "ToolTip": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\Agents\\CowardAgent.cs",
-              "RelativeToolTip": "Assets\\Scripts\\YOUR CODE\\Agents\\CowardAgent.cs",
-              "ViewState": "AgIAAA8AAAAAAAAAAAAswDAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 5,
+              "Title": "SearchBehaviour.cs",
+              "DocumentMoniker": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\Agents\\SearchBehaviour.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\YOUR CODE\\Agents\\SearchBehaviour.cs",
+              "ToolTip": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\Agents\\SearchBehaviour.cs",
+              "RelativeToolTip": "Assets\\Scripts\\YOUR CODE\\Agents\\SearchBehaviour.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-17T10:07:12.726Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "AttackManager.cs",
-              "DocumentMoniker": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\DO NOT CHANGE\\AttackManager.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\DO NOT CHANGE\\AttackManager.cs",
-              "ToolTip": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\DO NOT CHANGE\\AttackManager.cs",
-              "RelativeToolTip": "Assets\\Scripts\\DO NOT CHANGE\\AttackManager.cs",
-              "ViewState": "AgIAAIwAAAAAAAAAAAAIwAgAAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-17T09:56:58.027Z",
+              "WhenOpened": "2025-11-17T10:14:24.834Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "LeaderAgent.cs",
-              "DocumentMoniker": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\Agents\\LeaderAgent.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\YOUR CODE\\Agents\\LeaderAgent.cs",
-              "ToolTip": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\Agents\\LeaderAgent.cs",
-              "RelativeToolTip": "Assets\\Scripts\\YOUR CODE\\Agents\\LeaderAgent.cs",
-              "ViewState": "AgIAACcAAAAAAAAAAAAowEgAAAADAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-17T09:51:07.221Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "AllyAgent.cs",
-              "DocumentMoniker": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\Agents\\AllyAgent.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\YOUR CODE\\Agents\\AllyAgent.cs",
-              "ToolTip": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\Agents\\AllyAgent.cs",
-              "RelativeToolTip": "Assets\\Scripts\\YOUR CODE\\Agents\\AllyAgent.cs",
-              "ViewState": "AgIAADwAAAAAAAAAAAAQwC0AAAARAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-17T09:51:02.043Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "Attack.cs",
-              "DocumentMoniker": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\DO NOT CHANGE\\Attack.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\DO NOT CHANGE\\Attack.cs",
-              "ToolTip": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\DO NOT CHANGE\\Attack.cs",
-              "RelativeToolTip": "Assets\\Scripts\\DO NOT CHANGE\\Attack.cs",
-              "ViewState": "AgIAAEUAAAAAAAAAAAAkwAcAAAACAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-17T09:49:26.746Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "GuardAgent.cs",
-              "DocumentMoniker": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\Agents\\GuardAgent.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\YOUR CODE\\Agents\\GuardAgent.cs",
-              "ToolTip": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\Agents\\GuardAgent.cs",
-              "RelativeToolTip": "Assets\\Scripts\\YOUR CODE\\Agents\\GuardAgent.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAQwAgAAAAkAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-17T09:43:51.399Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
               "Title": "AttackBehaviour.cs",
               "DocumentMoniker": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\Behaviours\\AttackBehaviour.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\YOUR CODE\\Behaviours\\AttackBehaviour.cs",
@@ -205,15 +140,54 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 0,
               "Title": "CowardAgent.cs",
-              "DocumentMoniker": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\CowardAgent.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\YOUR CODE\\CowardAgent.cs",
-              "ToolTip": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\CowardAgent.cs",
-              "RelativeToolTip": "Assets\\Scripts\\YOUR CODE\\CowardAgent.cs",
-              "ViewState": "AgIAABMAAAAAAAAAAAAgwCQAAAAGAAAAAAAAAA==",
+              "DocumentMoniker": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\Agents\\CowardAgent.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\YOUR CODE\\Agents\\CowardAgent.cs",
+              "ToolTip": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\Agents\\CowardAgent.cs",
+              "RelativeToolTip": "Assets\\Scripts\\YOUR CODE\\Agents\\CowardAgent.cs",
+              "ViewState": "AgIAAC4AAAAAAAAAAAArwE4AAAAtAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-29T15:00:14.199Z",
+              "WhenOpened": "2025-11-17T10:07:12.726Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AttackManager.cs",
+              "DocumentMoniker": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\DO NOT CHANGE\\AttackManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\DO NOT CHANGE\\AttackManager.cs",
+              "ToolTip": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\DO NOT CHANGE\\AttackManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\DO NOT CHANGE\\AttackManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-17T09:56:58.027Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "LeaderAgent.cs",
+              "DocumentMoniker": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\Agents\\LeaderAgent.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\YOUR CODE\\Agents\\LeaderAgent.cs",
+              "ToolTip": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\Agents\\LeaderAgent.cs",
+              "RelativeToolTip": "Assets\\Scripts\\YOUR CODE\\Agents\\LeaderAgent.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAAowDUAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-17T09:51:07.221Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AllyAgent.cs",
+              "DocumentMoniker": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\Agents\\AllyAgent.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\YOUR CODE\\Agents\\AllyAgent.cs",
+              "ToolTip": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\Agents\\AllyAgent.cs",
+              "RelativeToolTip": "Assets\\Scripts\\YOUR CODE\\Agents\\AllyAgent.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAQwC4AAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-17T09:51:02.043Z",
               "EditorCaption": ""
             },
             {
@@ -222,7 +196,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "SteeringBehaviour.cs",
               "DocumentMoniker": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\DO NOT CHANGE\\SteeringBehaviour.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\DO NOT CHANGE\\SteeringBehaviour.cs",
@@ -230,12 +204,48 @@
               "RelativeToolTip": "Assets\\Scripts\\DO NOT CHANGE\\SteeringBehaviour.cs",
               "ViewState": "AgIAAAYAAAAAAAAAAAAqwAIAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T12:13:19.788Z",
+              "WhenOpened": "2025-10-28T12:13:19.788Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "TestingVariables.cs",
+              "DocumentMoniker": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\TestingVariables.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\TestingVariables.cs",
+              "ToolTip": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\TestingVariables.cs",
+              "RelativeToolTip": "Assets\\Scripts\\TestingVariables.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-28T12:04:16.24Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 8,
+              "Title": "GuardAgent.cs",
+              "DocumentMoniker": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\Agents\\GuardAgent.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\YOUR CODE\\Agents\\GuardAgent.cs",
+              "ToolTip": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\YOUR CODE\\Agents\\GuardAgent.cs",
+              "RelativeToolTip": "Assets\\Scripts\\YOUR CODE\\Agents\\GuardAgent.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAQwAgAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-17T09:43:51.399Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Attack.cs",
+              "DocumentMoniker": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\DO NOT CHANGE\\Attack.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\DO NOT CHANGE\\Attack.cs",
+              "ToolTip": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\DO NOT CHANGE\\Attack.cs",
+              "RelativeToolTip": "Assets\\Scripts\\DO NOT CHANGE\\Attack.cs",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAkwAcAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-17T09:49:26.746Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
               "Title": "AgentsManager.cs",
               "DocumentMoniker": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\DO NOT CHANGE\\AgentsManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\DO NOT CHANGE\\AgentsManager.cs",
@@ -243,8 +253,7 @@
               "RelativeToolTip": "Assets\\Scripts\\DO NOT CHANGE\\AgentsManager.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-29T14:25:01.925Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-29T14:25:01.925Z"
             },
             {
               "$type": "Document",
@@ -281,18 +290,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAACAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-10-27T09:09:25.847Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "TestingVariables.cs",
-              "DocumentMoniker": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\TestingVariables.cs",
-              "RelativeDocumentMoniker": "Assets\\Scripts\\TestingVariables.cs",
-              "ToolTip": "C:\\Users\\oingra300\\Documents\\GitHub\\AI-Coursework\\GAI-Coursework\\Assets\\Scripts\\TestingVariables.cs",
-              "RelativeToolTip": "Assets\\Scripts\\TestingVariables.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAhAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-28T12:04:16.24Z"
             },
             {
               "$type": "Document",
