@@ -8,6 +8,7 @@ public class CowardAgent : MonoBehaviour
     private AllyAgent allyAgent;
     private FleeBehaviour fleeBehaviour;
     private WanderBehaviour wanderBehaviour;
+    private OSearchBehaviour searchBehaviour;
 
     private bool hasFled = false;
     private float stateTimer = 0f;
@@ -18,9 +19,10 @@ public class CowardAgent : MonoBehaviour
     private enum CowardState
     { 
       FLEEING,
-      WANDERING 
+      WANDERING,
+      SEARCHING
     }
-    private CowardState currentPhase;
+    private CowardState currentPhase = CowardState.SEARCHING;
 
     void Awake()
     {
@@ -28,29 +30,55 @@ public class CowardAgent : MonoBehaviour
         fleeBehaviour = GetComponent<FleeBehaviour>();
         wanderBehaviour = GetComponent<WanderBehaviour>();
     }
-
-    void LateUpdate()
+    
+        void Update()
     {
-        if (allyAgent.nearestEnemyAgent == null) return;
+        if (allyAgent.nearestEnemyAgent == null) { 
+        currentPhase = CowardState.SEARCHING;
+        
+        };
 
         float distance = Vector3.Distance(transform.position, allyAgent.nearestEnemyAgent.transform.position);
+        Debug.Log("distance " + distance + " distance Until you can run " + distanceUntilRun);
+        Debug.Log("Current State" + currentPhase);
 
-        if (distance <= distanceUntilRun && !hasFled)
+        if (distance >= distanceUntilRun && !hasFled || allyAgent.nearestEnemyAgent == null)
         {
-            if (Random.Range(0, 100) > 10)
-            {
+           currentPhase = CowardState.SEARCHING;
+        }
+
+        if (distance <= distanceUntilRun && !hasFled) // && Random chance was hit?)
+        {
+         
                 currentPhase = CowardState.FLEEING;
                 stateTimer = fleeDuration;
                 hasFled = true;
-            }
+           
+
         }
 
         switch (currentPhase)
         {
+
+            case CowardState.SEARCHING:
+
+                if (searchBehaviour != null)
+                {
+                    searchBehaviour = gameObject.AddComponent<OSearchBehaviour>(); //If not close enough, search
+                }
+                searchBehaviour.enabled = true;
+
+
+                break;
+
             case CowardState.FLEEING:
+
+                searchBehaviour.enabled = false;
                 fleeBehaviour.enabled = true;
                 wanderBehaviour.enabled = false;
                 stateTimer -= Time.deltaTime;
+                Debug.Log("State Timer " + stateTimer);
+
                 if (stateTimer <= 0)
                 {
                     currentPhase = CowardState.WANDERING;
@@ -66,9 +94,11 @@ public class CowardAgent : MonoBehaviour
                 {
                     wanderBehaviour.enabled = false;
                     hasFled = false;
+
                 }
                 break;
         }
+
     }
 }
 

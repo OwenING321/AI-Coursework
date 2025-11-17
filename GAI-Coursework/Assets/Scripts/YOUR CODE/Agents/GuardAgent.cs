@@ -15,7 +15,7 @@ public class GuardAgent: MonoBehaviour
         allyAgent = GetComponent<AllyAgent>();
     }
 
-    void LateUpdate()
+    void Update()
     {
         IsAimingEnemy = false;
 

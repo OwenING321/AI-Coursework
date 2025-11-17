@@ -15,6 +15,7 @@ public class AllyAgent : SteeringAgent
     public SteeringAgent nearestEnemyAgent;
     private SeperationScript seperationScript;
     private CowardAgent cowardAgent;
+    private OSearchBehaviour searchBehaviour;
 
     public enum AllyState
     {
@@ -41,7 +42,13 @@ public class AllyAgent : SteeringAgent
         {
             case AllyState.SEARCH:
                 //  enable behaviors for SEARCH state
+                if (searchBehaviour == null)
+                {
+                    searchBehaviour = gameObject.AddComponent<OSearchBehaviour>();
+                }
+                    searchBehaviour.enabled = true;
                 
+
                 if (alignBehaviour != null)
                 {
                     alignBehaviour.enabled = false;
@@ -91,8 +98,6 @@ public class AllyAgent : SteeringAgent
                 }
                 cowardAgent.enabled = true;
 
-
-
                 if (alignBehaviour != null)
                 {
                     alignBehaviour.enabled = false;
@@ -101,6 +106,14 @@ public class AllyAgent : SteeringAgent
 
             case AllyState.ATTACK:
                 // Initialize and enable behaviors for ATTACK state
+
+                //Stop Fleeing
+                if (isCoward)
+                {
+                    Debug.Log("how did i get here");
+
+                }
+
                 if (fleeBehaviour == null)
                 {
                     fleeBehaviour = gameObject.AddComponent<FleeBehaviour>();

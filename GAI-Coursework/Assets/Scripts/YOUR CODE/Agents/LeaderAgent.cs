@@ -15,6 +15,7 @@ public class LeaderAgent : SteeringAgent
       private Transform allyPosition;
     private bool hasAssignedGuards = false;
     private bool hasAssignedCowards = false;
+    
 
     public static LeaderAgent Instance; 
    
@@ -31,7 +32,7 @@ public class LeaderAgent : SteeringAgent
     // THE LEADER ASSIGNS ALL ROLES
     private void AssignGuards()
     {
-        var guards = GetNearestAgents(transform.position, GameData.Instance.allies, 2, this); //Get the 2 nearst Guards
+        var guards = GetNearestAgents(transform.position, GameData.Instance.allies, Random.Range(1, 3), this); //Get the 2 nearst Guards but Experimenting with 1-3 guards
         
 
         foreach (var guard in guards)
@@ -42,6 +43,7 @@ public class LeaderAgent : SteeringAgent
 
             ally.isGuard = true;
             ally.currentState = AllyAgent.AllyState.GUARD;
+           
   
         }
 
@@ -51,7 +53,7 @@ public class LeaderAgent : SteeringAgent
     {
         
 
-        var cowards = GetFurthestAgents(transform.position, GameData.Instance.allies, 3, this); //Get the 2 furthest Cowards
+        var cowards = GetFurthestAgents(transform.position, GameData.Instance.allies, Random.Range(1,1), this); //Get the 2 furthest Cowards but Experimenting with 1-3 cowards
 
         Debug.Log("Coward: " + cowards + " at position " + transform.position);
 
@@ -62,6 +64,8 @@ public class LeaderAgent : SteeringAgent
 
             ally.isCoward = true;
             ally.currentState = AllyAgent.AllyState.COWARD;
+
+            // Instead could i set up a flag so when the Attack State is true there is a random chance the Cowards can run?
 
         }
 
