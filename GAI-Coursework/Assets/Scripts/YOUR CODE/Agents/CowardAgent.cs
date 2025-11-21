@@ -1,36 +1,39 @@
 using NUnit.Framework.Constraints;
 using System.Collections;
 using System.Diagnostics.CodeAnalysis;
+using Unity.VisualScripting;
 using UnityEngine;
-
 public class CowardAgent : MonoBehaviour
 {
     private AllyAgent allyAgent;
     private FleeBehaviour fleeBehaviour;
     private WanderBehaviour wanderBehaviour;
-    private OSearchBehaviour searchBehaviour;
+    private WanderSeekBehaviour wanderSeekBehaviour;
+
 
     private bool hasFled = false;
-    private float stateTimer = 0f;
+    private float stateTimer = 5f;
     private float fleeDuration = 3f;
     private float wanderDuration = 5f;
     public float distanceUntilRun = 15f;
 
-    private enum CowardState
+    public enum CowardState
     { 
       FLEEING,
       WANDERING,
       SEARCHING
     }
-    private CowardState currentPhase = CowardState.SEARCHING;
+    public CowardState currentPhase = CowardState.SEARCHING;
 
     void Awake()
     {
         allyAgent = GetComponent<AllyAgent>();
         fleeBehaviour = GetComponent<FleeBehaviour>();
         wanderBehaviour = GetComponent<WanderBehaviour>();
+        wanderSeekBehaviour = GetComponent<WanderSeekBehaviour>();
+
         wanderBehaviour.enabled = false;
-        searchBehaviour.enabled = false;
+        
         fleeBehaviour.enabled = false;
     }
 
@@ -41,11 +44,9 @@ public class CowardAgent : MonoBehaviour
             return;
         }
 
-        float distance = Vector3.Distance(transform.position, allyAgent.nearestEnemyAgent.transform.position);
+        float distanceToEnemy = Vector3.Distance(transform.position, allyAgent.nearestEnemyAgent.transform.position);
 
         Debug.Log($"Current State: {currentPhase}, Timer: {stateTimer}");
-
-
 
 
         switch (currentPhase)
@@ -53,17 +54,19 @@ public class CowardAgent : MonoBehaviour
 
             case CowardState.SEARCHING:
 
-               
                DisableBehaviours();
                 Search();
 
-                if (distance <= distanceUntilRun && !hasFled)
+                if (distanceToEnemy <= distanceUntilRun && !hasFled)
                 {
-                    currentPhase = CowardState.FLEEING;
-                    stateTimer = fleeDuration;
-                    hasFled = true;
+                    allyAgent.currentState = AllyAgent.AllyState.ATTACK;
+                    
                 }
+
+                
+
                 break;
+
 
             case CowardState.FLEEING:
 
@@ -106,18 +109,18 @@ public class CowardAgent : MonoBehaviour
 
     private void DisableBehaviours()
     {
-        if (searchBehaviour != null) searchBehaviour.enabled = false;
+        if (wanderSeekBehaviour != null) wanderSeekBehaviour.enabled = false;
         if (fleeBehaviour != null) fleeBehaviour.enabled = false;
         if (wanderBehaviour != null) wanderBehaviour.enabled = false;
     }
 
     private void Search() { 
 
-        if (searchBehaviour == null)
+        if (wanderSeekBehaviour == null)
         {
-            searchBehaviour = gameObject.AddComponent<OSearchBehaviour>(); 
+            wanderSeekBehaviour = gameObject.AddComponent<WanderSeekBehaviour>(); 
         }
-        searchBehaviour.enabled = true;
+        wanderSeekBehaviour.enabled = true;
 
     }
 

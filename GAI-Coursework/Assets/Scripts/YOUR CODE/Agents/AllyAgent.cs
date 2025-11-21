@@ -3,19 +3,42 @@ using UnityEngine;
 
 public class AllyAgent : SteeringAgent
 {
+
+
+
     private Transform allyPosition;
     public bool isGuard = false;
     public bool isDefault = false;
     public bool isCoward = false;
+    
+   
+    private float cowardCooldown = 0f;
 
-    private AlignBehaviour alignBehaviour;
-    private FleeBehaviour fleeBehaviour;
-    public WanderBehaviour wanderBehaviour;
-    private GuardAgent guardAgent;
-    public SteeringAgent nearestEnemyAgent;
+
+
+    [Header("General")]
+
     private SeperationScript seperationScript;
+    public SteeringAgent nearestEnemyAgent;
+
+    [Header("Search Behaviour")]
+
+    private WanderSeekBehaviour wanderSeekBehaviour;
+
+    [Header("Guard Behaviour")]
+
+    private GuardAgent guardAgent;
+    private AlignBehaviour alignBehaviour;
+
+
+    [Header("Coward Behaviour")]
+
     private CowardAgent cowardAgent;
-    private OSearchBehaviour searchBehaviour;
+
+    [Header("Attack Behaviour")]
+
+    private AttackBehaviour attackBehaviour;
+    private LookAtBehaviour lookAtBehaviour;
 
     public enum AllyState
     {
@@ -34,105 +57,90 @@ public class AllyAgent : SteeringAgent
         isDefault = true;
     }
 
+
+
     protected override void CooperativeArbitration()
     {
         nearestEnemyAgent = GetNearestAgent(transform.position, GameData.Instance.enemies);
+        float distanceToNearestEnemy = Vector3.Distance(transform.position, nearestEnemyAgent.transform.position);
+
+        if (seperationScript == null)
+        {
+            seperationScript = gameObject.AddComponent<SeperationScript>(); //Always seperate allies
+        }
+        seperationScript.enabled = true;
+
+        if (lookAtBehaviour == null)
+        {
+            lookAtBehaviour = gameObject.AddComponent<LookAtBehaviour>();  //If enemy is in range, always look at them
+        }
+        lookAtBehaviour.enabled = true;
+
+
+        DisableBehaviours(); //Reset behaviouers before changing state
 
         switch (currentState)
         {
             case AllyState.SEARCH:
-                //  enable behaviors for SEARCH state
-                if (searchBehaviour == null)
-                {
-                    searchBehaviour = gameObject.AddComponent<OSearchBehaviour>();
-                }
-                    searchBehaviour.enabled = true;
-                
 
-                if (alignBehaviour != null)
-                {
-                    alignBehaviour.enabled = false;
-                }
+                Search(distanceToNearestEnemy);
 
-                if (fleeBehaviour != null)
+                if (distanceToNearestEnemy <= 15f)
                 {
-                    fleeBehaviour.enabled = false;
+                    currentState = AllyState.ATTACK; //Attack when in range!
                 }
                 break;
 
             case AllyState.GUARD:
-                // Initialize and enable behaviors for GUARD state
-
-                if (guardAgent == null)
-               {
-                   guardAgent = gameObject.AddComponent<GuardAgent>();
-                }
-                guardAgent.enabled = true;
-
-                if (alignBehaviour == null)
-                {
-                    alignBehaviour = gameObject.AddComponent<AlignBehaviour>();
-                }
-                alignBehaviour.enabled = true;
-
-                if (seperationScript == null)
-                {
-                    seperationScript = gameObject.AddComponent<SeperationScript>();
-                }
-                seperationScript.enabled = true;
+               
+                Guard();
 
                 break;
 
 
             case AllyState.COWARD:
-                // Initialize and enable behaviors for COWARD state
-                if (seperationScript == null)
-                {
-                    seperationScript = gameObject.AddComponent<SeperationScript>();
-                }
-                seperationScript.enabled = true;
+                
+                Coward();
 
-                if (cowardAgent == null)
-                {
-                    cowardAgent = gameObject.AddComponent<CowardAgent>();
-                }
-                cowardAgent.enabled = true;
-
-                if (alignBehaviour != null)
-                {
-                    alignBehaviour.enabled = false;
-                }
                 break;
 
             case AllyState.ATTACK:
-                // Initialize and enable behaviors for ATTACK state
 
-             
-               
-                fleeBehaviour.enabled = true;
+                Attack(distanceToNearestEnemy);
 
-                if (alignBehaviour != null)
+
+
+                if (distanceToNearestEnemy >= 15f)
                 {
-                    alignBehaviour.enabled = false;
+
+                    currentState = AllyState.SEARCH;
                 }
 
-                if (wanderBehaviour != null)
-                {
-                    wanderBehaviour.enabled = false;
-                }
+                if (isCoward)
+                { 
 
-                //Stop Fleeing
-                if (isCoward) // These bool flags represent the roles assigned by the LeaderAgent
-                {
-                    int randomChance = Random.Range(0, 100);
-                    if (randomChance < 10) 
+                    if (cowardCooldown <= 0)
                     {
-                   
-                        currentState = AllyState.COWARD;
-                    }
-                    
-                        
 
+                        int chanceOfFleeing = Random.Range(0, 100);
+
+
+                        if (chanceOfFleeing < 99)
+                        {
+
+                            currentState = AllyState.COWARD;
+                            cowardAgent.currentPhase = CowardAgent.CowardState.FLEEING;
+
+
+
+                        }
+                        cowardCooldown = 2f;
+                    }
+                    else
+                    {
+
+                        cowardCooldown -= Time.deltaTime;
+                    }
                 }
 
                 break;
@@ -141,5 +149,70 @@ public class AllyAgent : SteeringAgent
         }
 
         base.CooperativeArbitration();
+    }
+
+
+
+    private void Attack(float distanceToNearestEnemy)
+    {
+        if (attackBehaviour == null)
+        {
+            attackBehaviour = gameObject.AddComponent<AttackBehaviour>();
+        }
+        attackBehaviour.enabled = true;
+
+        CurrentVelocity = Vector3.zero;
+        SteeringVelocity = Vector3.zero;
+
+    }
+
+    private void Search(float distanceToNearestEnemy)
+    {
+        if (wanderSeekBehaviour == null)
+        {
+            wanderSeekBehaviour = gameObject.AddComponent<WanderSeekBehaviour>(); // Wander with weight towards seeking enemies
+        }
+        wanderSeekBehaviour.enabled = true;
+
+    }
+
+    private void Coward()
+    {
+        if (cowardAgent == null)
+        {
+            cowardAgent = gameObject.AddComponent<CowardAgent>();
+        }
+        cowardAgent.enabled = true;
+    }
+
+    private void Guard()
+    {
+
+        if (guardAgent == null)
+        {
+            guardAgent = gameObject.AddComponent<GuardAgent>();
+        }
+        guardAgent.enabled = true;
+
+        if (alignBehaviour == null)
+        {
+            alignBehaviour = gameObject.AddComponent<AlignBehaviour>();
+        }
+        alignBehaviour.enabled = true;
+
+    }
+
+    private void DisableBehaviours()
+    {
+        // Disable all behaviours
+
+        if(wanderSeekBehaviour != null) wanderSeekBehaviour.enabled = false;
+
+       
+
+
+
+
+
     }
 }

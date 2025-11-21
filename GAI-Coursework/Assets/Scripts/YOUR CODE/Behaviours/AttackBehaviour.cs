@@ -8,9 +8,8 @@ public class AttackBehaviour : MonoBehaviour
 
     AllyAgent allyAgent;
     private float distanceToShoot = 15f;
-    private float distanceToLook = 20f;
     private float distanceToMelee = 2f;
-    private bool IsAimingEnemy = false;
+   
 
     void Start()
     {
@@ -24,35 +23,22 @@ public class AttackBehaviour : MonoBehaviour
 
         float distance = Vector3.Distance(transform.position, allyAgent.nearestEnemyAgent.transform.position);
 
-        //Look at Enemy
+       
 
-        if (distance <= distanceToLook)
-        {
-            IsAimingEnemy = true;
-
-            Vector3 directionToEnemy = (allyAgent.nearestEnemyAgent.transform.position - transform.position).normalized;
-
-            float angle = Mathf.Atan2(directionToEnemy.y, directionToEnemy.x) * Mathf.Rad2Deg; //convert directon into an angle
-            transform.rotation = Quaternion.Euler(0, 0, angle - 90);
-
-            //Shoot AllyGun
-
-            if (distance <= distanceToShoot)
-            {
-            
-                    allyAgent.AttackWith(Attack.AttackType.AllyGun);
-
-            }
-
-            //Use Melee
-            if (distance <= distanceToMelee)
+            //Use Melee if close 
+            if (distance <= distanceToMelee && allyAgent.CanAttack(Attack.AttackType.Melee))
             {
                 allyAgent.AttackWith(Attack.AttackType.Melee);
 
             }
+            else if(distance <= distanceToShoot && allyAgent.CanAttack(Attack.AttackType.AllyGun)) {    
+
+                allyAgent.AttackWith(Attack.AttackType.AllyGun);
+        
+                } //Use Gun if not close enough for Melee
 
 
-        }
     }
+    
 
 }

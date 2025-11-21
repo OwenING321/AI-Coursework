@@ -72,6 +72,7 @@
     <Compile Include="Assets\Scripts\DO NOT CHANGE\EnemySeekBehaviour.cs" />
     <Compile Include="Assets\Scripts\YOUR CODE\Agents\AllyAgent.cs" />
     <Compile Include="Assets\Scripts\TestingVariables.cs" />
+    <Compile Include="Assets\Scripts\YOUR CODE\Behaviours\Wander-SeekBehaviour1.cs" />
     <Compile Include="Assets\Scripts\DO NOT CHANGE\AgentsManager.cs" />
     <Compile Include="Assets\Scripts\YOUR CODE\Behaviours\WanderBehaviour.cs" />
     <Compile Include="Assets\Scripts\YOUR CODE\Behaviours\FleeBehaviour.cs" />
@@ -84,6 +85,7 @@
     <Compile Include="Assets\Scripts\YOUR CODE\References.cs" />
     <Compile Include="Assets\Scripts\YOUR CODE\Agents\CowardAgent.cs" />
     <Compile Include="Assets\Scripts\DO NOT CHANGE\MapRenderer.cs" />
+    <Compile Include="Assets\Scripts\YOUR CODE\Behaviours\LookAtBehaviour.cs" />
     <Compile Include="Assets\Scripts\DO NOT CHANGE\MapCamera.cs" />
     <Compile Include="Assets\Scripts\DO NOT CHANGE\GridRenderer.cs" />
     <Compile Include="Assets\Scripts\DO NOT CHANGE\GameData.cs" />

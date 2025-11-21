@@ -23,13 +23,6 @@ public class GuardAgent: MonoBehaviour
 
         float distance = Vector3.Distance(transform.position, allyAgent.nearestEnemyAgent.transform.position);
 
-        if (distance <= distanceToLook)
-        {
-            IsAimingEnemy = true;
-
-            Vector3 directionToEnemy = (allyAgent.nearestEnemyAgent.transform.position - transform.position).normalized;
-            float angle = Mathf.Atan2(directionToEnemy.y, directionToEnemy.x) * Mathf.Rad2Deg;
-            transform.rotation = Quaternion.Euler(0, 0, angle - 90);
 
             if (distance <= distanceToShoot)
             {
@@ -38,7 +31,7 @@ public class GuardAgent: MonoBehaviour
                 else
                     allyAgent.AttackWith(Attack.AttackType.AllyGun);
             }
-        }
+        
     }
 
 }
