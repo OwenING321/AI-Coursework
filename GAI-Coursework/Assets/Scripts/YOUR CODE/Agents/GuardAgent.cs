@@ -13,6 +13,8 @@ public class GuardAgent: MonoBehaviour
     void Awake()
     {
         allyAgent = GetComponent<AllyAgent>();
+
+      
     }
 
     void Update()

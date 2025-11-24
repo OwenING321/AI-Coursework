@@ -2,6 +2,7 @@ using NUnit.Framework;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.PlasticSCM.Editor.WebApi;
+using Unity.VisualScripting;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
@@ -26,13 +27,16 @@ public class LeaderAgent : SteeringAgent
         gameObject.AddComponent<SeekToMouse>();
         hasAssignedGuards = false;
         hasAssignedCowards = false;
-
+        
 
     }
+
+   
+
     // THE LEADER ASSIGNS ALL ROLES
     private void AssignGuards()
     {
-        var guards = GetNearestAgents(transform.position, GameData.Instance.allies, Random.Range(1, 3), this); //Get the 2 nearst Guards but Experimenting with 1-3 guards
+        var guards = GetNearestAgents(transform.position, GameData.Instance.allies, Random.Range(2, 3), this); //Get the 2 nearst Guards but Experimenting with 1-3 guards
         
 
         foreach (var guard in guards)
@@ -53,7 +57,7 @@ public class LeaderAgent : SteeringAgent
     {
         
 
-        var cowards = GetFurthestAgents(transform.position, GameData.Instance.allies, Random.Range(1,1), this); //Get the 2 furthest Cowards but Experimenting with 1-3 cowards
+        var cowards = GetFurthestAgents(transform.position, GameData.Instance.allies, Random.Range(3,3), this); //Get the 2 furthest Cowards but Experimenting with 1-3 cowards
 
         Debug.Log("Coward: " + cowards + " at position " + transform.position);
 
@@ -71,11 +75,21 @@ public class LeaderAgent : SteeringAgent
 
     }
 
+    //Every role not assigned is a normal ally who searches - attacks - searches repeat.
+
 
     protected override void CooperativeArbitration()
     {
        
         base.CooperativeArbitration();
+
+        
+
+        if (Health <= 0f)
+        {
+             OnDeath();
+        }
+
 
         if (!hasAssignedGuards)
         {
@@ -125,6 +139,10 @@ public class LeaderAgent : SteeringAgent
       
     }
 
+    private void OnDeath()
+    {
+        Debug.Log("DEAD");
+    }
     protected override void UpdateDirection()
     {
         if (GetComponent<SeekToMouse>().enabled)

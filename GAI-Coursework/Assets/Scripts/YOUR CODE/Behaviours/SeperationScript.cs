@@ -6,8 +6,8 @@ public class SeperationScript : SteeringBehaviour
 
     // This script is for making sure the allies dont hide in each other
 
-    public float seperationRadius = 2.0f;
-    public float seperationStrength = 5.0f;
+    public float seperationRadius = 4.0f;
+    public float seperationStrength = 7.0f;
 
     public override Vector3 UpdateBehaviour(SteeringAgent steeringAgent)
     {

@@ -10,7 +10,7 @@ public class AllyAgent : SteeringAgent
     public bool isGuard = false;
     public bool isDefault = false;
     public bool isCoward = false;
-    
+    private LeaderAgent leaderAgent;
    
     private float cowardCooldown = 0f;
 
@@ -29,6 +29,7 @@ public class AllyAgent : SteeringAgent
 
     private GuardAgent guardAgent;
     private AlignBehaviour alignBehaviour;
+    private GameData gameData;
 
 
     [Header("Coward Behaviour")]
@@ -55,6 +56,7 @@ public class AllyAgent : SteeringAgent
     {
         allyPosition = transform;
         isDefault = true;
+        gameData = GetComponent<GameData>();
     }
 
 
@@ -92,15 +94,18 @@ public class AllyAgent : SteeringAgent
                 break;
 
             case AllyState.GUARD:
-               
-                Guard();
 
+                    Guard(); //If the leader has no health, coward state
+                    
                 break;
 
 
             case AllyState.COWARD:
                 
-                Coward();
+              
+                    Coward();
+                
+
 
                 break;
 
@@ -121,11 +126,12 @@ public class AllyAgent : SteeringAgent
 
                     if (cowardCooldown <= 0)
                     {
+                        Debug.Log("coward Cooldown " + cowardCooldown);
 
                         int chanceOfFleeing = Random.Range(0, 100);
 
 
-                        if (chanceOfFleeing < 99)
+                        if (chanceOfFleeing < 30)
                         {
 
                             currentState = AllyState.COWARD;
@@ -183,6 +189,17 @@ public class AllyAgent : SteeringAgent
             cowardAgent = gameObject.AddComponent<CowardAgent>();
         }
         cowardAgent.enabled = true;
+
+        //If a guard has turned to coward, remove guard status
+
+        if(guardAgent != null)
+        {
+            guardAgent.enabled = false;
+        }
+        if( alignBehaviour != null)
+        {
+            alignBehaviour.enabled = false;
+        }
     }
 
     private void Guard()
@@ -207,7 +224,7 @@ public class AllyAgent : SteeringAgent
         // Disable all behaviours
 
         if(wanderSeekBehaviour != null) wanderSeekBehaviour.enabled = false;
-
+        
        
 
 

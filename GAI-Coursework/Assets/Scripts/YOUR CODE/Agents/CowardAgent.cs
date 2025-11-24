@@ -46,7 +46,7 @@ public class CowardAgent : MonoBehaviour
 
         float distanceToEnemy = Vector3.Distance(transform.position, allyAgent.nearestEnemyAgent.transform.position);
 
-        Debug.Log($"Current State: {currentPhase}, Timer: {stateTimer}");
+  
 
 
         switch (currentPhase)
@@ -74,7 +74,7 @@ public class CowardAgent : MonoBehaviour
                 Flee(); 
 
                 stateTimer -= Time.deltaTime;
-                Debug.Log($"Flee Timer: {stateTimer}");
+                
 
                 if (stateTimer <= 0)
                 {
@@ -91,7 +91,7 @@ public class CowardAgent : MonoBehaviour
               DisableBehaviours();
                 Wander();
 
-                Debug.Log($"Wander Timer: {stateTimer}");
+              
                 stateTimer -= Time.deltaTime;
 
                 if (stateTimer <= 0)
