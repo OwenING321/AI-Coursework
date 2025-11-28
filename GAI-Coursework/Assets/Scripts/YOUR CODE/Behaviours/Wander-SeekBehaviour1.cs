@@ -7,45 +7,46 @@ public class WanderSeekBehaviour : SteeringBehaviour
     private bool isFleeing;
     public float fleeDuration = 3f;
     public float fleeTimer = 0f;
-    private AllyAgent allyAgent;
     private CowardAgent cowardAgent;
     private Map map;
+    private WanderBehaviour wanderBehaviour;
+    private SeekBehaviour seekBehaviour;
+    private AllyAgent allyAgent;
 
-    private void Awake()
+    [SerializeField] private float wanderWeight = 1f;
+    [SerializeField] private float seekWeight = 1f;
+
+    [SerializeField] private float maxSeekDistance = 25f;
+    [SerializeField] private float minSeekDistance = 5f; // Distance threshold to switch between fleeing and seeking
+    void Awake()
     {
-        cowardAgent = GetComponent<CowardAgent>();
-        map = GameData.Instance.Map;
-    }
+        allyAgent = GetComponent<AllyAgent>();
+        wanderBehaviour = GetComponent<WanderBehaviour>();
+        seekBehaviour = GetComponent<SeekBehaviour>();
 
+        if (wanderBehaviour == null) wanderBehaviour = gameObject.AddComponent<WanderBehaviour>();
+        if (seekBehaviour == null) seekBehaviour = gameObject.AddComponent<SeekBehaviour>();
+    }
 
     public override Vector3 UpdateBehaviour(SteeringAgent steeringAgent)
     {
-        allyAgent = steeringAgent as AllyAgent;
+        if (allyAgent == null || allyAgent.nearestEnemyAgent == null)
+            return wanderBehaviour.UpdateBehaviour(steeringAgent);
 
+        float distance = Vector3.Distance(transform.position, allyAgent.nearestEnemyAgent.transform.position);
 
-        var nearestUnit = allyAgent.nearestEnemyAgent;
+        // Calculate seek weight based on distance
+        float t = Mathf.InverseLerp(maxSeekDistance, minSeekDistance, distance);
+        float currentSeekWeight = Mathf.Lerp(0f, seekWeight, t);
+        float currentWanderWeight = wanderWeight * (1f - t);
 
-        Vector3 fleeDirection = (nearestUnit.transform.position - steeringAgent.transform.position).normalized;
+        Vector3 wanderForce = wanderBehaviour.UpdateBehaviour(steeringAgent) * currentWanderWeight;
+        Vector3 seekForce = seekBehaviour.UpdateBehaviour(steeringAgent) * currentSeekWeight;
 
-        //Check if the next area is navigatable
-        Vector3 nextPos = transform.position + fleeDirection.normalized * SteeringAgent.MaxCurrentSpeed * Time.deltaTime;
+        Vector3 combined = wanderForce + seekForce;
 
-        int x = Mathf.RoundToInt(nextPos.x);
-        int y = Mathf.RoundToInt(nextPos.y);
-
-        if (!map.IsNavigatable(x, y))
-        {
-
-            fleeDirection = Quaternion.Euler(0, 90, 0) * fleeDirection;
-
-        }
-
-
-        desiredVelocity = fleeDirection * SteeringAgent.MaxCurrentSpeed; //Flee Logic
-
-        steeringVelocity = desiredVelocity - steeringAgent.CurrentVelocity;
-
-
-        return steeringVelocity;
+        Debug.DrawRay(transform.position, combined, Color.cyan);
+        return combined;
     }
 }
+
