@@ -93,8 +93,8 @@ public class LeaderAgent : SteeringAgent
 
         if (!hasAssignedGuards)
         {
-                Instance = this; // I want to access Leader globally (MAINLY FOR HIS POSITION)
-                AssignGuards();
+            Instance = this; // I want to access Leader globally (MAINLY FOR HIS POSITION)
+            AssignGuards();
             hasAssignedGuards = true;
 
         }

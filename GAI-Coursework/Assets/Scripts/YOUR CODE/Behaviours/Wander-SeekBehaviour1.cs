@@ -1,52 +1,136 @@
+using System.Runtime.CompilerServices;
 using Unity.Hierarchy;
 using UnityEngine;
 using static UnityEngine.GraphicsBuffer;
 
 public class WanderSeekBehaviour : SteeringBehaviour
 {
-    private bool isFleeing;
-    public float fleeDuration = 3f;
-    public float fleeTimer = 0f;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    private float circleRadius = 5f;
+    private float circleDistance = 10f;
+    private float jitter = 1f;
+    private Vector3 wanderTarget;
     private CowardAgent cowardAgent;
     private Map map;
-    private WanderBehaviour wanderBehaviour;
-    private SeekBehaviour seekBehaviour;
+    private int targetX;
+    private int targetY;
+
+    public float seekWeight = 1f;
+    public float wanderWeight = 2f;
+    public float avoidWeight =  4f;
+    private Vector3 avoidVelocity;
     private AllyAgent allyAgent;
+ 
 
-    [SerializeField] private float wanderWeight = 1f;
-    [SerializeField] private float seekWeight = 1f;
-
-    [SerializeField] private float maxSeekDistance = 25f;
-    [SerializeField] private float minSeekDistance = 5f; // Distance threshold to switch between fleeing and seeking
-    void Awake()
+    private void Awake()
     {
-        allyAgent = GetComponent<AllyAgent>();
-        wanderBehaviour = GetComponent<WanderBehaviour>();
-        seekBehaviour = GetComponent<SeekBehaviour>();
-
-        if (wanderBehaviour == null) wanderBehaviour = gameObject.AddComponent<WanderBehaviour>();
-        if (seekBehaviour == null) seekBehaviour = gameObject.AddComponent<SeekBehaviour>();
+        cowardAgent = GetComponent<CowardAgent>();
+        map = GameData.Instance.Map;
     }
+
 
     public override Vector3 UpdateBehaviour(SteeringAgent steeringAgent)
     {
-        if (allyAgent == null || allyAgent.nearestEnemyAgent == null)
-            return wanderBehaviour.UpdateBehaviour(steeringAgent);
 
-        float distance = Vector3.Distance(transform.position, allyAgent.nearestEnemyAgent.transform.position);
+        //Wander 
 
-        // Calculate seek weight based on distance
-        float t = Mathf.InverseLerp(maxSeekDistance, minSeekDistance, distance);
-        float currentSeekWeight = Mathf.Lerp(0f, seekWeight, t);
-        float currentWanderWeight = wanderWeight * (1f - t);
 
-        Vector3 wanderForce = wanderBehaviour.UpdateBehaviour(steeringAgent) * currentWanderWeight;
-        Vector3 seekForce = seekBehaviour.UpdateBehaviour(steeringAgent) * currentSeekWeight;
+        var AllySteeringAgent = steeringAgent as AllyAgent;
 
-        Vector3 combined = wanderForce + seekForce;
+        wanderTarget = wanderTarget.normalized * circleRadius;
 
-        Debug.DrawRay(transform.position, combined, Color.cyan);
-        return combined;
+        Vector3 circleCenter = steeringAgent.transform.position + steeringAgent.transform.up * circleDistance;
+
+        Vector3 randomoffset = Random.insideUnitCircle * jitter;
+
+        wanderTarget += randomoffset;
+        wanderTarget = Vector3.ClampMagnitude(wanderTarget, circleRadius);
+
+        Vector3 target = wanderTarget + circleCenter;
+
+
+        wanderTarget = Random.insideUnitCircle * circleRadius;
+        target = wanderTarget + circleCenter;
+
+        Vector3 desiredVelocity = (target - steeringAgent.transform.position).normalized * SteeringAgent.MaxCurrentSpeed;
+
+
+
+
+        //Wall Avoidance
+/*
+        Vector3 worldPosition = steeringAgent.transform.position + steeringAgent.CurrentVelocity; //get position
+
+        targetX = Mathf.FloorToInt(worldPosition.x); //Convert world position to grid position
+        targetY = Mathf.RoundToInt(worldPosition.y);
+
+        
+
+        if (!map.IsNavigatable(targetX, targetY))
+        {
+            Vector3 away = (steeringAgent.transform.position - worldPosition).normalized; //Flee from the wall
+            avoidVelocity = away * SteeringAgent.MaxCurrentSpeed;
+        }
+        else
+        {
+            avoidVelocity = Vector3.zero; //Reset avoid velocity if no wall
+        }
+
+    */
+
+        // Seek
+        var nearestEnemy = AllySteeringAgent.nearestEnemyAgent;
+        var seekVelocity =( nearestEnemy.transform.position -steeringAgent.transform.position).normalized * SteeringAgent.MaxCurrentSpeed;
+
+        if (nearestEnemy != null)
+        {
+            float distance = Vector3.Distance(steeringAgent.transform.position, nearestEnemy.transform.position); //Give more weight to seek based on distance
+
+            if (distance < 10.0f)
+            {
+                seekWeight = 1;
+                wanderWeight = 0.2f; //GO RIGHT TO TARGET
+                
+            }
+            if (distance < 20.0f)
+            {
+                seekWeight = 2f;
+                wanderWeight = 2f;
+
+             
+
+            }
+            else if (distance < 25f)
+            {
+                seekWeight = 1.5f;
+                wanderWeight = 2.5f;
+                
+            }
+            else
+            {
+                seekWeight = 0.5f;
+                wanderWeight = 3f;
+                
+
+            }
+
+        }
+
+
+
+
+        // --- Weighted Sum ---
+
+        
+
+        Vector3 blended = (wanderWeight * desiredVelocity) + (seekWeight * seekVelocity); // combine the behaviours together
+
+        return blended - steeringAgent.CurrentVelocity;
+
+        
+
+
     }
 }
 

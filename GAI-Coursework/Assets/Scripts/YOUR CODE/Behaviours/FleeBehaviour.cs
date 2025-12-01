@@ -31,8 +31,8 @@ public class FleeBehaviour : SteeringBehaviour
         //Check if the next area is navigatable
         Vector3 nextPos = transform.position + fleeDirection.normalized * SteeringAgent.MaxCurrentSpeed * Time.deltaTime;
 
-        int x = Mathf.RoundToInt(nextPos.x);
-        int y = Mathf.RoundToInt(nextPos.y);
+        int x = Mathf.FloorToInt(nextPos.x);
+        int y = Mathf.FloorToInt(nextPos.y);
 
         if (!map.IsNavigatable(x, y))
         {

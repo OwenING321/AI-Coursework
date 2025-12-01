@@ -3,6 +3,7 @@ using System.Collections;
 using System.Diagnostics.CodeAnalysis;
 using Unity.VisualScripting;
 using UnityEngine;
+using static AllyAgent;
 public class CowardAgent : MonoBehaviour
 {
     private AllyAgent allyAgent;
@@ -33,7 +34,6 @@ public class CowardAgent : MonoBehaviour
         wanderSeekBehaviour = GetComponent<WanderSeekBehaviour>();
 
         wanderBehaviour.enabled = false;
-        
         fleeBehaviour.enabled = false;
     }
 
@@ -46,8 +46,7 @@ public class CowardAgent : MonoBehaviour
 
         float distanceToEnemy = Vector3.Distance(transform.position, allyAgent.nearestEnemyAgent.transform.position);
 
-  
-
+       
 
         switch (currentPhase)
         {
@@ -62,8 +61,10 @@ public class CowardAgent : MonoBehaviour
                     allyAgent.currentState = AllyAgent.AllyState.ATTACK;
                     
                 }
+            
 
-                
+              
+
 
                 break;
 

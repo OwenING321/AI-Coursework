@@ -10,4 +10,7 @@ Unity Documentation: https://learn.unity.com/tutorial/wander-o5 used for Wander 
 
 Stack OverFlow: https://stackoverflow.com/questions/37858551/implement-percent-chance-in-c-sharp used for % chance implementation (Accessed: 21st November 2025).
 
+Blending Steering Behaviors: https://slsdo.github.io/steering-behaviors/#:~:text=The%20simplest%20way%20to%20combine,based%20on%20the%20agent%27s%20surroundings. used for understanding blending steering behaviours (Accessed: 1st December 2025).
+
+Floor to int: https://docs.unity3d.com/6000.2/Documentation/ScriptReference/Mathf.FloorToInt.html used for converting world position to grid position (Accessed: 1st December 2025).
 */

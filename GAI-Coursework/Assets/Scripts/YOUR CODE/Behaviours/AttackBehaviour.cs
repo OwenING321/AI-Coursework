@@ -20,24 +20,30 @@ public class AttackBehaviour : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (allyAgent == null || allyAgent.nearestEnemyAgent == null) { 
+            return;
+        }
 
         float distance = Vector3.Distance(transform.position, allyAgent.nearestEnemyAgent.transform.position);
 
-       
+        Vector3 directonToEnemy = (allyAgent.nearestEnemyAgent.transform.position - transform.position).normalized;
 
-            //Use Melee if close 
-            if (distance <= distanceToMelee && allyAgent.CanAttack(Attack.AttackType.Melee))
-            {
-                allyAgent.AttackWith(Attack.AttackType.Melee);
 
-            }
-            else if(distance <= distanceToShoot && allyAgent.CanAttack(Attack.AttackType.AllyGun)) {    
+                //Use Melee if close 
+                if (distance <= distanceToMelee && allyAgent.CanAttack(Attack.AttackType.Melee))
+               {
+                  allyAgent.AttackWith(Attack.AttackType.Melee);
 
-                allyAgent.AttackWith(Attack.AttackType.AllyGun);
-        
+               }
+                 if (distance <= distanceToShoot && allyAgent.CanAttack(Attack.AttackType.AllyGun)) {
+
+                    allyAgent.AttackWith(Attack.AttackType.AllyGun);
+
                 } //Use Gun if not close enough for Melee
+            
+        
 
-
+  
     }
     
 

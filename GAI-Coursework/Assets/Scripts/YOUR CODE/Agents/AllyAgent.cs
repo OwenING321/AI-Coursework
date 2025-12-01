@@ -1,33 +1,36 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 
 public class AllyAgent : SteeringAgent
 {
 
-
-
     private Transform allyPosition;
-    public bool isGuard = false;
+     public bool isGuard = false;
     public bool isDefault = false;
     public bool isCoward = false;
-    private LeaderAgent leaderAgent;
+     private LeaderAgent leaderAgent;
    
     private float cowardCooldown = 0f;
 
-
-
-    [Header("General")]
+    [Header("For Every Agent")]
 
     private SeperationScript seperationScript;
-    public SteeringAgent nearestEnemyAgent;
+     public SteeringAgent nearestEnemyAgent;
+    private WallAvoidance wallAvoidance;
 
     [Header("Search Behaviour")]
 
     private WanderSeekBehaviour wanderSeekBehaviour;
+    private SeekBehaviour seekBehaviour;
+    private float stuckTimer = 0f;
+    private float WallHitCount = 0f;
+    private float WallHitTimer = 0f;
 
     [Header("Guard Behaviour")]
 
-    private GuardAgent guardAgent;
+     private GuardAgent guardAgent;
     private AlignBehaviour alignBehaviour;
     private GameData gameData;
 
@@ -47,7 +50,8 @@ public class AllyAgent : SteeringAgent
         ATTACK,
         WANDER,
         GUARD,
-        COWARD
+        COWARD,
+        FOLLOW_LEADER
     }
 
     public AllyState currentState = AllyState.SEARCH;
@@ -60,10 +64,10 @@ public class AllyAgent : SteeringAgent
     }
 
 
-
     protected override void CooperativeArbitration()
     {
         nearestEnemyAgent = GetNearestAgent(transform.position, GameData.Instance.enemies);
+
         float distanceToNearestEnemy = Vector3.Distance(transform.position, nearestEnemyAgent.transform.position);
 
         if (seperationScript == null)
@@ -72,21 +76,57 @@ public class AllyAgent : SteeringAgent
         }
         seperationScript.enabled = true;
 
-        if (lookAtBehaviour == null)
-        {
-            lookAtBehaviour = gameObject.AddComponent<LookAtBehaviour>();  //If enemy is in range, always look at them
-        }
-        lookAtBehaviour.enabled = true;
+         if (wallAvoidance == null)
+         {
+             wallAvoidance = gameObject.AddComponent<WallAvoidance>();  //Always avoid walls
+         }
+        wallAvoidance.enabled = true;
 
+    
 
-        DisableBehaviours(); //Reset behaviouers before changing state
+        if (wanderSeekBehaviour != null) wanderSeekBehaviour.enabled = false;
+        if (attackBehaviour != null) attackBehaviour.enabled = false;
+        if (seekBehaviour != null) seekBehaviour.enabled = false;
 
         switch (currentState)
         {
             case AllyState.SEARCH:
+              
 
                 Search(distanceToNearestEnemy);
 
+                if (CurrentVelocity.magnitude < 1f) // if not moving
+                {
+                    stuckTimer += Time.deltaTime;
+                   
+                }
+                else
+                {
+                    stuckTimer = 0f;
+                }
+
+                if (stuckTimer >= 3f) // if stuck for more than 3 seconds
+                {
+                    Debug.Log("COMING TO LEADER " + stuckTimer);
+                    currentState = AllyState.FOLLOW_LEADER;
+                    stuckTimer = 0f;
+                    
+                }
+
+                if (WallHitTimer > 0)
+                {
+                    WallHitTimer -= Time.deltaTime;
+                    if (WallHitTimer <= 0)
+                    {
+                        WallHitCount = 0; // reset if timer runs out
+                    }
+                }
+
+                if ( WallHitCount >= 4)
+                {
+                    currentState = AllyState.FOLLOW_LEADER; //Go to leader if stuck against wall
+
+                }
                 if (distanceToNearestEnemy <= 15f)
                 {
                     currentState = AllyState.ATTACK; //Attack when in range!
@@ -104,29 +144,72 @@ public class AllyAgent : SteeringAgent
                 
               
                     Coward();
-                
+
+                if (CurrentVelocity.magnitude < 1f) // if not moving
+                {
+                    stuckTimer += Time.deltaTime;
+
+                }
+                else
+                {
+                    stuckTimer = 0f;
+                }
+
+                if (stuckTimer >= 3f) // if stuck for more than 3 seconds
+                {
+                    Debug.Log("COMING TO LEADER " + stuckTimer);
+                    currentState = AllyState.FOLLOW_LEADER;
+                    stuckTimer = 0f;
+                   
+                }
 
 
                 break;
 
             case AllyState.ATTACK:
 
+              
+
                 Attack(distanceToNearestEnemy);
 
-
-
-                if (distanceToNearestEnemy >= 15f)
+                if (lookAtBehaviour == null)
                 {
-
-                    currentState = AllyState.SEARCH;
+                    lookAtBehaviour = gameObject.AddComponent<LookAtBehaviour>();  //Always avoid walls
                 }
+                lookAtBehaviour.enabled = true;
+
+                if (distanceToNearestEnemy >= 7f)
+                {
+                    currentState = AllyState.SEARCH;
+                    lookAtBehaviour.enabled = false;
+
+                }
+
+                if (CurrentVelocity.magnitude < 1f) // if not moving
+                {
+                    stuckTimer += Time.deltaTime;
+
+                }
+                else
+                {
+                    stuckTimer = 0f;
+                }
+
+                if (stuckTimer >= 3f) // if stuck for more than 3 seconds
+                {
+                    Debug.Log("COMING TO LEADER " + stuckTimer);
+                    currentState = AllyState.FOLLOW_LEADER;
+                    stuckTimer = 0f;
+                    
+                }
+
 
                 if (isCoward)
                 { 
 
                     if (cowardCooldown <= 0)
                     {
-                        Debug.Log("coward Cooldown " + cowardCooldown);
+                        
 
                         int chanceOfFleeing = Random.Range(0, 100);
 
@@ -140,7 +223,7 @@ public class AllyAgent : SteeringAgent
 
 
                         }
-                        cowardCooldown = 2f;
+                        cowardCooldown = 1f;
                     }
                     else
                     {
@@ -151,10 +234,30 @@ public class AllyAgent : SteeringAgent
 
                 break;
 
+            case AllyState.FOLLOW_LEADER:
+
+                FollowLeader();
+                StartCoroutine(ReturnToSearchState(5f)); // return to search state after 5 seconds
+
+                break;
             
         }
 
         base.CooperativeArbitration();
+    }
+
+    protected override void UpdateDirection()
+    {
+        if (currentState == AllyState.FOLLOW_LEADER && LeaderAgent.Instance != null)
+        {
+            Vector3 toLeader = LeaderAgent.Instance.transform.position - transform.position;
+            if (toLeader.magnitude > 0.1f)
+                transform.up = toLeader.normalized;
+        }
+        else
+        {
+            base.UpdateDirection(); // fallback to default (e.g. velocity or mouse)
+        }
     }
 
 
@@ -167,8 +270,15 @@ public class AllyAgent : SteeringAgent
         }
         attackBehaviour.enabled = true;
 
-        CurrentVelocity = Vector3.zero;
-        SteeringVelocity = Vector3.zero;
+        if (lookAtBehaviour == null)
+        {
+            lookAtBehaviour = gameObject.AddComponent<LookAtBehaviour>();  //If enemy is in range, always look at them  
+        }
+
+        lookAtBehaviour.enabled = true;
+
+        // CurrentVelocity = Vector3.zero;
+        //  SteeringVelocity = Vector3.zero;
 
     }
 
@@ -182,6 +292,20 @@ public class AllyAgent : SteeringAgent
 
     }
 
+    private void FollowLeader()
+    {
+
+        wallAvoidance.enabled = false;
+
+        if (seekBehaviour == null)
+        {
+            seekBehaviour = gameObject.AddComponent<SeekBehaviour>(); // Wander with weight towards seeking enemies
+        }
+        seekBehaviour.enabled = true;
+
+
+
+    }
     private void Coward()
     {
         if (cowardAgent == null)
@@ -219,17 +343,18 @@ public class AllyAgent : SteeringAgent
 
     }
 
-    private void DisableBehaviours()
+
+
+    private IEnumerator ReturnToSearchState(float seconds)
     {
-        // Disable all behaviours
+        yield return new WaitForSeconds(seconds);
+        WallHitCount = 0f;
+        currentState = AllyState.SEARCH;
+    }
 
-        if(wanderSeekBehaviour != null) wanderSeekBehaviour.enabled = false;
-        
-       
-
-
-
-
-
+    public void WallHitCounter()
+    {
+        WallHitCount++;  //Increment wall hit count when hitting a wall
+        WallHitTimer = 3f;
     }
 }

@@ -82,6 +82,7 @@
     <Compile Include="Assets\Scripts\DO NOT CHANGE\AttackManager.cs" />
     <Compile Include="Assets\Scripts\YOUR CODE\Behaviours\SearchBehaviour.cs" />
     <Compile Include="Assets\Scripts\DO NOT CHANGE\EnemyAgent.cs" />
+    <Compile Include="Assets\Scripts\YOUR CODE\Behaviours\WallAvoidance.cs" />
     <Compile Include="Assets\Scripts\YOUR CODE\AgentCreator.cs" />
     <Compile Include="Assets\Scripts\YOUR CODE\References.cs" />
     <Compile Include="Assets\Scripts\YOUR CODE\Agents\CowardAgent.cs" />
