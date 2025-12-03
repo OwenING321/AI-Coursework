@@ -27,6 +27,7 @@ public class AllyAgent : SteeringAgent
     private float stuckTimer = 0f;
     private float WallHitCount = 0f;
     private float WallHitTimer = 0f;
+    private bool hasHitWall = false; 
 
     [Header("Guard Behaviour")]
 
@@ -85,7 +86,6 @@ public class AllyAgent : SteeringAgent
     
 
         if (wanderSeekBehaviour != null) wanderSeekBehaviour.enabled = false;
-        if (attackBehaviour != null) attackBehaviour.enabled = false;
         if (seekBehaviour != null) seekBehaviour.enabled = false;
 
         switch (currentState)
@@ -93,132 +93,66 @@ public class AllyAgent : SteeringAgent
             case AllyState.SEARCH:
               
 
-                Search(distanceToNearestEnemy);
+                Search();
+                StuckChecker();     // Checks if stuck in walls (if so, go to leader)
+                WallhitChecker();  // Checks if has hit the wall too many times within a certain time to get out of that area
 
-                if (CurrentVelocity.magnitude < 1f) // if not moving
-                {
-                    stuckTimer += Time.deltaTime;
-                   
-                }
-                else
-                {
-                    stuckTimer = 0f;
-                }
 
-                if (stuckTimer >= 3f) // if stuck for more than 3 seconds
+                if (distanceToNearestEnemy <= 7f)
                 {
-                    Debug.Log("COMING TO LEADER " + stuckTimer);
-                    currentState = AllyState.FOLLOW_LEADER;
-                    stuckTimer = 0f;
-                    
-                }
-
-                if (WallHitTimer > 0)
-                {
-                    WallHitTimer -= Time.deltaTime;
-                    if (WallHitTimer <= 0)
-                    {
-                        WallHitCount = 0; // reset if timer runs out
-                    }
-                }
-
-                if ( WallHitCount >= 4)
-                {
-                    currentState = AllyState.FOLLOW_LEADER; //Go to leader if stuck against wall
-
-                }
-                if (distanceToNearestEnemy <= 15f)
-                {
-                    currentState = AllyState.ATTACK; //Attack when in range!
+                    currentState = AllyState.ATTACK; //Attack when in range
                 }
                 break;
 
             case AllyState.GUARD:
 
-                    Guard(); //If the leader has no health, coward state
+                    Guard(); 
                     
                 break;
 
 
             case AllyState.COWARD:
-                
-              
-                    Coward();
 
-                if (CurrentVelocity.magnitude < 1f) // if not moving
-                {
-                    stuckTimer += Time.deltaTime;
 
-                }
-                else
-                {
-                    stuckTimer = 0f;
-                }
+                Coward();   // Activate Coward Behaviours (Search, Flee, Wander)
+                StuckChecker();     // Checks if stuck in walls (if so, go to leader)
+                WallhitChecker();  // Checks if has hit the wall too many times within a certain time to get out of that area
 
-                if (stuckTimer >= 3f) // if stuck for more than 3 seconds
-                {
-                    Debug.Log("COMING TO LEADER " + stuckTimer);
-                    currentState = AllyState.FOLLOW_LEADER;
-                    stuckTimer = 0f;
-                   
-                }
+
 
 
                 break;
 
             case AllyState.ATTACK:
 
-              
-
-                Attack(distanceToNearestEnemy);
-
-                if (lookAtBehaviour == null)
-                {
-                    lookAtBehaviour = gameObject.AddComponent<LookAtBehaviour>();  //Always avoid walls
-                }
-                lookAtBehaviour.enabled = true;
+                Attack();
+                StuckChecker();       // Checks if stuck in walls (if so, go to leader)
+                WallhitChecker();
 
                 if (distanceToNearestEnemy >= 7f)
                 {
-                    currentState = AllyState.SEARCH;
+                    currentState = AllyState.SEARCH; //Return to search when enemy out of range
                     lookAtBehaviour.enabled = false;
 
                 }
 
-                if (CurrentVelocity.magnitude < 1f) // if not moving
-                {
-                    stuckTimer += Time.deltaTime;
-
-                }
-                else
-                {
-                    stuckTimer = 0f;
-                }
-
-                if (stuckTimer >= 3f) // if stuck for more than 3 seconds
-                {
-                    Debug.Log("COMING TO LEADER " + stuckTimer);
-                    currentState = AllyState.FOLLOW_LEADER;
-                    stuckTimer = 0f;
-                    
-                }
-
+              
 
                 if (isCoward)
                 { 
 
-                    if (cowardCooldown <= 0)
+                    if (cowardCooldown <= 0) // Cooldown is used so the chance of fleeing is checking a value every second rather than every frame
                     {
                         
 
-                        int chanceOfFleeing = Random.Range(0, 100);
+                        int chanceOfFleeing = Random.Range(0, 100); 
 
 
-                        if (chanceOfFleeing < 30)
+                        if (chanceOfFleeing < 30) // 30% chance of turning into a coward (if was initiated as a coward by leader)
                         {
 
                             currentState = AllyState.COWARD;
-                            cowardAgent.currentPhase = CowardAgent.CowardState.FLEEING;
+                            cowardAgent.currentPhase = CowardAgent.CowardState.FLEEING; 
 
 
 
@@ -237,6 +171,8 @@ public class AllyAgent : SteeringAgent
             case AllyState.FOLLOW_LEADER:
 
                 FollowLeader();
+                WallhitChecker();
+                StuckChecker();
                 StartCoroutine(ReturnToSearchState(5f)); // return to search state after 5 seconds
 
                 break;
@@ -262,33 +198,34 @@ public class AllyAgent : SteeringAgent
 
 
 
-    private void Attack(float distanceToNearestEnemy)
+    private void Attack()
     {
         if (attackBehaviour == null)
         {
-            attackBehaviour = gameObject.AddComponent<AttackBehaviour>();
+            attackBehaviour = gameObject.AddComponent<AttackBehaviour>(); //If enemy is in range, attack them
         }
         attackBehaviour.enabled = true;
 
         if (lookAtBehaviour == null)
         {
-            lookAtBehaviour = gameObject.AddComponent<LookAtBehaviour>();  //If enemy is in range, always look at them  
+            lookAtBehaviour = gameObject.AddComponent<LookAtBehaviour>();  //If enemy is in range, look at them  
         }
 
         lookAtBehaviour.enabled = true;
 
-        // CurrentVelocity = Vector3.zero;
-        //  SteeringVelocity = Vector3.zero;
+      
 
     }
 
-    private void Search(float distanceToNearestEnemy)
+    private void Search()
     {
         if (wanderSeekBehaviour == null)
         {
             wanderSeekBehaviour = gameObject.AddComponent<WanderSeekBehaviour>(); // Wander with weight towards seeking enemies
         }
         wanderSeekBehaviour.enabled = true;
+
+        if (attackBehaviour != null) { attackBehaviour.enabled = false; }
 
     }
 
@@ -347,14 +284,68 @@ public class AllyAgent : SteeringAgent
 
     private IEnumerator ReturnToSearchState(float seconds)
     {
-        yield return new WaitForSeconds(seconds);
+        yield return new WaitForSeconds(seconds); 
         WallHitCount = 0f;
         currentState = AllyState.SEARCH;
     }
 
+    private void StuckChecker()
+    {
+
+        if (CurrentVelocity.magnitude < 1f) // if not moving
+        {
+            stuckTimer += Time.deltaTime; //Stuck timer ticks
+
+        }
+        else
+        {
+            stuckTimer = 0f; // Reset stuck timer
+        }
+
+        if (stuckTimer >= 3f) // if stuck for more than 3 seconds follow leader to get unstuck
+        {
+            
+            currentState = AllyState.FOLLOW_LEADER;
+            stuckTimer = 0f;
+
+        }
+    }
+
+    private void WallhitChecker()
+    {
+        if (WallHitTimer > 0) // Check if hit walls
+        {
+            WallHitTimer -= Time.deltaTime;
+
+            if (WallHitTimer <= 0)
+            {
+                hasHitWall = false; // reset if timer runs out so they arent always going to the leader
+            }
+        }
+
+        if (WallHitCount >= 1)
+        {
+            currentState = AllyState.FOLLOW_LEADER; //Go to leader if stuck against wall
+            WallHitCount = 0;
+        }
+
+    }
     public void WallHitCounter()
     {
-        WallHitCount++;  //Increment wall hit count when hitting a wall
-        WallHitTimer = 3f;
+        if (!hasHitWall)
+        {
+            WallHitCount++;  //Increment wall hit count when hitting a wall
+            WallHitTimer = 3f;
+            hasHitWall = true;
+        }
+        else if (hasHitWall)
+        {
+            if (WallHitTimer == 0)
+            {
+                hasHitWall = false;
+            }
+
+
+        }
     }
 }

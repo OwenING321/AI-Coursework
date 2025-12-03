@@ -40,46 +40,23 @@ public class WanderSeekBehaviour : SteeringBehaviour
 
         wanderTarget = wanderTarget.normalized * circleRadius;
 
-        Vector3 circleCenter = steeringAgent.transform.position + steeringAgent.transform.up * circleDistance;
+        Vector3 circleCenter = steeringAgent.transform.position + steeringAgent.transform.up * circleDistance; //Set the circle centre to be ahead of the agent 
 
-        Vector3 randomoffset = Random.insideUnitCircle * jitter;
+        Vector3 randomoffset = Random.insideUnitCircle * jitter; //Apply random jitter
 
         wanderTarget += randomoffset;
-        wanderTarget = Vector3.ClampMagnitude(wanderTarget, circleRadius);
+        wanderTarget = Vector3.ClampMagnitude(wanderTarget, circleRadius); // clamp the jittering to be within the circle radius
 
         Vector3 target = wanderTarget + circleCenter;
-
-
-        wanderTarget = Random.insideUnitCircle * circleRadius;
-        target = wanderTarget + circleCenter;
 
         Vector3 desiredVelocity = (target - steeringAgent.transform.position).normalized * SteeringAgent.MaxCurrentSpeed;
 
 
 
 
-        //Wall Avoidance
-/*
-        Vector3 worldPosition = steeringAgent.transform.position + steeringAgent.CurrentVelocity; //get position
-
-        targetX = Mathf.FloorToInt(worldPosition.x); //Convert world position to grid position
-        targetY = Mathf.RoundToInt(worldPosition.y);
-
-        
-
-        if (!map.IsNavigatable(targetX, targetY))
-        {
-            Vector3 away = (steeringAgent.transform.position - worldPosition).normalized; //Flee from the wall
-            avoidVelocity = away * SteeringAgent.MaxCurrentSpeed;
-        }
-        else
-        {
-            avoidVelocity = Vector3.zero; //Reset avoid velocity if no wall
-        }
-
-    */
-
         // Seek
+
+
         var nearestEnemy = AllySteeringAgent.nearestEnemyAgent;
         var seekVelocity =( nearestEnemy.transform.position -steeringAgent.transform.position).normalized * SteeringAgent.MaxCurrentSpeed;
 
@@ -89,27 +66,27 @@ public class WanderSeekBehaviour : SteeringBehaviour
 
             if (distance < 10.0f)
             {
-                seekWeight = 1;
-                wanderWeight = 0.2f; //GO RIGHT TO TARGET
+                seekWeight = 1.5f;
+                wanderWeight = 0.2f; //GO RIGHT TO TARGET seek = 1 since < 25
                 
             }
             if (distance < 20.0f)
             {
-                seekWeight = 2f;
-                wanderWeight = 2f;
+                seekWeight = 1.5f;
+                wanderWeight = 1.5f;
 
              
 
             }
-            else if (distance < 25f)
+            if (distance < 25f)
             {
-                seekWeight = 1.5f;
-                wanderWeight = 2.5f;
+                seekWeight = 1f;
+                wanderWeight = 2f;
                 
             }
             else
             {
-                seekWeight = 0.5f;
+                seekWeight = 1f;
                 wanderWeight = 3f;
                 
 
@@ -117,16 +94,12 @@ public class WanderSeekBehaviour : SteeringBehaviour
 
         }
 
-
-
-
-        // --- Weighted Sum ---
+        //  Weighted Sum 
 
         
+        Vector3 blendedVelocity = (wanderWeight * desiredVelocity) + (seekWeight * seekVelocity); // combine the behaviours together
 
-        Vector3 blended = (wanderWeight * desiredVelocity) + (seekWeight * seekVelocity); // combine the behaviours together
-
-        return blended - steeringAgent.CurrentVelocity;
+        return blendedVelocity - steeringAgent.CurrentVelocity;
 
         
 

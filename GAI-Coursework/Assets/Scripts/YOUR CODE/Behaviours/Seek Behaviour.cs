@@ -1,3 +1,4 @@
+using System.Text;
 using UnityEngine;
 
 public class SeekBehaviour : SteeringBehaviour
@@ -14,7 +15,7 @@ public class SeekBehaviour : SteeringBehaviour
         {
             var targetAgent = (steeringAgent as AllyAgent).nearestEnemyAgent;
 
-           desiredVelocity = (targetAgent.transform.position - steeringAgent.transform.position).normalized * SteeringAgent.MaxCurrentSpeed;
+           desiredVelocity = (targetAgent.transform.position - steeringAgent.transform.position).normalized * SteeringAgent.MaxCurrentSpeed; //normal seek behaviour
 
         }
         else if (allyAgent.currentState == AllyAgent.AllyState.FOLLOW_LEADER)
@@ -22,7 +23,7 @@ public class SeekBehaviour : SteeringBehaviour
 
             var leaderAgent = LeaderAgent.Instance;
 
-            desiredVelocity = (leaderAgent.transform.position - steeringAgent.transform.position).normalized * SteeringAgent.MaxCurrentSpeed;
+            desiredVelocity = (leaderAgent.transform.position - steeringAgent.transform.position).normalized * SteeringAgent.MaxCurrentSpeed; // seek towards leader 
         }
 
         return desiredVelocity - steeringAgent.CurrentVelocity;

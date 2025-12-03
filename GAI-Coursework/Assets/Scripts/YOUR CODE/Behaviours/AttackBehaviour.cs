@@ -7,8 +7,8 @@ public class AttackBehaviour : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     AllyAgent allyAgent;
-    private float distanceToShoot = 15f;
-    private float distanceToMelee = 2f;
+    private float distanceToShoot = 7f;
+    private float distanceToMelee = 1f;
    
 
     void Start()
@@ -20,14 +20,13 @@ public class AttackBehaviour : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (allyAgent == null || allyAgent.nearestEnemyAgent == null) { 
-            return;
-        }
+    
 
         float distance = Vector3.Distance(transform.position, allyAgent.nearestEnemyAgent.transform.position);
 
         Vector3 directonToEnemy = (allyAgent.nearestEnemyAgent.transform.position - transform.position).normalized;
 
+        transform.up = directonToEnemy; //look at enemy
 
                 //Use Melee if close 
                 if (distance <= distanceToMelee && allyAgent.CanAttack(Attack.AttackType.Melee))

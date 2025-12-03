@@ -19,7 +19,7 @@ public class AlignBehaviour : SteeringBehaviour
 
         if (distance < leaderRadius)
         {
-            desiredVelocity *= SteeringAgent.MaxCurrentSpeed * (distance / leaderRadius);
+            desiredVelocity *= SteeringAgent.MaxCurrentSpeed * (distance / leaderRadius); //gradually slow down when in the leaders radius 
         }
         else
         {

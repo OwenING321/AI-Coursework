@@ -24,33 +24,19 @@ public class WanderBehaviour : SteeringBehaviour
 
     public override Vector3 UpdateBehaviour(SteeringAgent steeringAgent)
     {
-       var AllySteeringAgent = steeringAgent as AllyAgent;
+       
         
         wanderTarget = wanderTarget.normalized * circleRadius;
 
-        Vector3 circleCenter = steeringAgent.transform.position + steeringAgent.transform.up * circleDistance;
+        Vector3 circleCenter = steeringAgent.transform.position + steeringAgent.transform.up * circleDistance;//Set the circle centre to be ahead of the agent 
 
-        Vector3 randomoffset = Random.insideUnitCircle * jitter; 
+        Vector3 randomoffset = Random.insideUnitCircle * jitter;  //Apply random jitter
 
         wanderTarget += randomoffset;
-        wanderTarget = Vector3.ClampMagnitude(wanderTarget, circleRadius);
+        wanderTarget = Vector3.ClampMagnitude(wanderTarget, circleRadius);// clamp the jittering to be within the circle radius
 
         Vector3 target = wanderTarget + circleCenter;
 
-      
-            wanderTarget = Random.insideUnitCircle * circleRadius;
-            target = wanderTarget + circleCenter;
-
-            targetX = Mathf.RoundToInt(target.x);
-            targetY = Mathf.RoundToInt(target.y);
-            
-      
-       if (!map.IsNavigatable(targetX, targetY)){
-
-
-            wanderTarget = Random.insideUnitCircle * circleRadius;
-            target = wanderTarget + circleCenter;
-        }
 
         Vector3 desiredVelocity = (target - steeringAgent.transform.position).normalized * SteeringAgent.MaxCurrentSpeed;
 

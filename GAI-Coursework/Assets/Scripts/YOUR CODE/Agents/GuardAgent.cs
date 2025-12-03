@@ -5,6 +5,7 @@ using UnityEngine.UIElements;
 public class GuardAgent: MonoBehaviour
 {
     private AllyAgent allyAgent;
+   
     private float distanceToShoot = 10f;
     private float distanceToLook = 15f;
 
@@ -13,12 +14,17 @@ public class GuardAgent: MonoBehaviour
     void Awake()
     {
         allyAgent = GetComponent<AllyAgent>();
+        
 
-      
+       
     }
 
     void Update()
     {
+        Vector3 directonToEnemy = (allyAgent.nearestEnemyAgent.transform.position - transform.position).normalized;
+
+        transform.up = directonToEnemy; // Look at enemy
+
         IsAimingEnemy = false;
 
         if (allyAgent.nearestEnemyAgent == null) return;
@@ -26,14 +32,20 @@ public class GuardAgent: MonoBehaviour
         float distance = Vector3.Distance(transform.position, allyAgent.nearestEnemyAgent.transform.position);
 
 
-            if (distance <= distanceToShoot)
+        if (distance <= distanceToShoot) // if in range, shoot
+        {
+            if (GameData.Instance.AllyRocketsAvailable > 0)
             {
-                if (GameData.Instance.AllyRocketsAvailable > 0)
-                    allyAgent.AttackWith(Attack.AttackType.Rocket);
-                else
-                    allyAgent.AttackWith(Attack.AttackType.AllyGun);
+                allyAgent.AttackWith(Attack.AttackType.Rocket);
             }
-        
+            else
+            {
+                allyAgent.AttackWith(Attack.AttackType.AllyGun);
+            }
+
+
+        }
+
     }
 
 }

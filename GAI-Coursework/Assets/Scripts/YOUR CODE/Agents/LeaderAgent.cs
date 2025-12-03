@@ -12,7 +12,6 @@ public class LeaderAgent : SteeringAgent
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private Attack.AttackType attackType = Attack.AttackType.AllyGun;
    private AllyAgent allyAgent;
-    private SteeringAgent nearestAlly;
       private Transform allyPosition;
     private bool hasAssignedGuards = false;
     private bool hasAssignedCowards = false;
@@ -36,7 +35,7 @@ public class LeaderAgent : SteeringAgent
     // THE LEADER ASSIGNS ALL ROLES
     private void AssignGuards()
     {
-        var guards = GetNearestAgents(transform.position, GameData.Instance.allies, Random.Range(2, 3), this); //Get the 2 nearst Guards but Experimenting with 1-3 guards
+        var guards = GetNearestAgents(transform.position, GameData.Instance.allies, Random.Range(2, 3), this); //Get the 2-3 nearst Guards 
         
 
         foreach (var guard in guards)
@@ -45,7 +44,7 @@ public class LeaderAgent : SteeringAgent
 
             AllyAgent ally = guard as AllyAgent;
 
-            ally.isGuard = true;
+            ally.isGuard = true;    //Setting this flag means even if the coward takes on ally states, it still is a guard at heart
             ally.currentState = AllyAgent.AllyState.GUARD;
            
   
@@ -57,7 +56,7 @@ public class LeaderAgent : SteeringAgent
     {
         
 
-        var cowards = GetFurthestAgents(transform.position, GameData.Instance.allies, Random.Range(3,3), this); //Get the 2 furthest Cowards but Experimenting with 1-3 cowards
+        var cowards = GetFurthestAgents(transform.position, GameData.Instance.allies, Random.Range(2,3), this); //Get the 2-3 cowards
 
         Debug.Log("Coward: " + cowards + " at position " + transform.position);
 
@@ -66,10 +65,10 @@ public class LeaderAgent : SteeringAgent
 
             AllyAgent ally = coward as AllyAgent;
 
-            ally.isCoward = true;
+            ally.isCoward = true; //Setting this flag means even if the coward takes on ally states, it still is a coward at heart
             ally.currentState = AllyAgent.AllyState.COWARD;
 
-            // Instead could i set up a flag so when the Attack State is true there is a random chance the Cowards can run?
+
 
         }
 
@@ -83,14 +82,7 @@ public class LeaderAgent : SteeringAgent
        
         base.CooperativeArbitration();
 
-        
-
-        if (Health <= 0f)
-        {
-             OnDeath();
-        }
-
-
+       
         if (!hasAssignedGuards)
         {
             Instance = this; // I want to access Leader globally (MAINLY FOR HIS POSITION)
@@ -138,11 +130,6 @@ public class LeaderAgent : SteeringAgent
 
       
     }
-
-    private void OnDeath()
-    {
-        Debug.Log("DEAD");
-    }
     protected override void UpdateDirection()
     {
         if (GetComponent<SeekToMouse>().enabled)
@@ -189,7 +176,7 @@ public class LeaderAgent : SteeringAgent
     
     }
 
-    // THEN I WANT TO CREATE A GET FURTHERST AGENT THING TO MAKE COWARDS -- EVERYONE SHOULD BE ALLYAGENT TO BEGIN WITH
+    
     public static List<SteeringAgent> GetFurthestAgents(Vector3 position, List<SteeringAgent> agents, int count, SteeringAgent thisAgent = null)
     {
 
@@ -215,7 +202,7 @@ public class LeaderAgent : SteeringAgent
         for (int i = 0; i < Mathf.Min(count, filteredAgents.Count); i++) // Adds the last agents from the filitered list
         {
             int index = filteredAgents.Count - 1 - i;
-            furthestAgents.Add(filteredAgents[index]); //add the closest filtered agenrs to nearest list
+            furthestAgents.Add(filteredAgents[index]); //add the furthest filitered agents to furhestAgents list
         }
 
         return furthestAgents;

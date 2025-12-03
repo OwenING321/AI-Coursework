@@ -9,12 +9,10 @@ public class CowardAgent : MonoBehaviour
     private AllyAgent allyAgent;
     private FleeBehaviour fleeBehaviour;
     private WanderBehaviour wanderBehaviour;
-    private WanderSeekBehaviour wanderSeekBehaviour;
-
-
+     private WanderSeekBehaviour wanderSeekBehaviour;
+      
     private bool hasFled = false;
     private float stateTimer = 5f;
-    private float fleeDuration = 3f;
     private float wanderDuration = 5f;
     public float distanceUntilRun = 15f;
 
@@ -46,33 +44,28 @@ public class CowardAgent : MonoBehaviour
 
         float distanceToEnemy = Vector3.Distance(transform.position, allyAgent.nearestEnemyAgent.transform.position);
 
-       
-
         switch (currentPhase)
         {
 
-            case CowardState.SEARCHING:
+            case CowardState.SEARCHING:  //COWARD STATES - SEARCHING, FLEEING, WANDERING.
 
-               DisableBehaviours();
-                Search();
+                DisableBehaviours(); //disables irrelavent behaviours
+
+                Search();  // Adds the wander/seek behaviour
 
                 if (distanceToEnemy <= distanceUntilRun && !hasFled)
                 {
-                    allyAgent.currentState = AllyAgent.AllyState.ATTACK;
+                    allyAgent.currentState = AllyAgent.AllyState.ATTACK; //act as a normal ally but is still a coward with the isCoward flag.
                     
                 }
-            
-
-              
-
-
+          
                 break;
 
 
-            case CowardState.FLEEING:
+            case CowardState.FLEEING:  // fleeing is activated from the attack state
 
                 DisableBehaviours();
-                Flee(); 
+                Flee(); //Flees from enemies
 
                 stateTimer -= Time.deltaTime;
                 
@@ -80,7 +73,7 @@ public class CowardAgent : MonoBehaviour
                 if (stateTimer <= 0)
                 {
 
-                    currentPhase = CowardState.WANDERING;
+                    currentPhase = CowardState.WANDERING; //Flee for 5 seconds then wander
                     stateTimer = wanderDuration;
                 }
 
@@ -99,7 +92,7 @@ public class CowardAgent : MonoBehaviour
                 {
                     wanderBehaviour.enabled = false;
                     hasFled = false;
-                    currentPhase = CowardState.SEARCHING;
+                    currentPhase = CowardState.SEARCHING; //Aimlessly wander for 5 seconds then wander with seek
                 }
 
                 break;
@@ -110,9 +103,9 @@ public class CowardAgent : MonoBehaviour
 
     private void DisableBehaviours()
     {
-        if (wanderSeekBehaviour != null) wanderSeekBehaviour.enabled = false;
-        if (fleeBehaviour != null) fleeBehaviour.enabled = false;
-        if (wanderBehaviour != null) wanderBehaviour.enabled = false;
+        if (wanderSeekBehaviour != null) { wanderSeekBehaviour.enabled = false; }
+        if (fleeBehaviour != null) { fleeBehaviour.enabled = false; }
+        if (wanderBehaviour != null) { wanderBehaviour.enabled = false; }
     }
 
     private void Search() { 
@@ -135,7 +128,6 @@ public class CowardAgent : MonoBehaviour
         fleeBehaviour.enabled = true;
         
        
-
       
     }
 
