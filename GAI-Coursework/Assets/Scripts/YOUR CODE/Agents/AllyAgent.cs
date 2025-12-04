@@ -302,7 +302,7 @@ public class AllyAgent : SteeringAgent
             stuckTimer = 0f; // Reset stuck timer
         }
 
-        if (stuckTimer >= 3f) // if stuck for more than 3 seconds follow leader to get unstuck
+        if (stuckTimer >= 4f) // if stuck for more than 3 seconds follow leader to get unstuck
         {
             
             currentState = AllyState.FOLLOW_LEADER;
@@ -323,7 +323,7 @@ public class AllyAgent : SteeringAgent
             }
         }
 
-        if (WallHitCount >= 1)
+        if (WallHitCount >= 2)
         {
             currentState = AllyState.FOLLOW_LEADER; //Go to leader if stuck against wall
             WallHitCount = 0;

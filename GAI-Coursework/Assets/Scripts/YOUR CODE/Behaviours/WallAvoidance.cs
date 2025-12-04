@@ -26,7 +26,7 @@ public class WallAvoidance : SteeringBehaviour
 
 
         //Wall Avoidance
-        Vector3 seeFutherAhead = steeringAgent.transform.position + steeringAgent.CurrentVelocity.normalized * 2.0f; //look ahead in the direction of movement
+        Vector3 seeFutherAhead = steeringAgent.transform.position + steeringAgent.CurrentVelocity.normalized * 1.25f; //look ahead in the direction of movement
 
 
         targetX = Mathf.FloorToInt(seeFutherAhead.x); //Convert world position to grid position
