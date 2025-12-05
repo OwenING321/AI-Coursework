@@ -2,7 +2,7 @@
 List references here in Harvard format:
 
 
-Reynolds, C. (1999) *Steering Behaviors For Autonomous Characters*. Available at: https://www.red3d.com/cwr/steer/gdc99 used for a base understanding of all steering behaviours (Accessed: 27th October, 29th October, 6th November 2025).
+Reynolds, C. (1999) Steering Behaviors For Autonomous Characters. Available at: https://www.red3d.com/cwr/steer/gdc99 used for a base understanding of all steering behaviours (Accessed: 27th October, 29th October, 6th November 2025).
 
    Unity Documentation: https://docs.unity3d.com/6000.2/Documentation/ScriptReference/Mathf.Atan2.html used for the guards facing the enemies (Accessed: 13th November 2025).
 
@@ -14,5 +14,9 @@ Blending Steering Behaviors: https://slsdo.github.io/steering-behaviors/#:~:text
 
 Floor to int: https://docs.unity3d.com/6000.2/Documentation/ScriptReference/Mathf.FloorToInt.html used for converting world position to grid position (Accessed: 1st December 2025).
 
+AI References:
+
+
+Separation script: 
 
 */
