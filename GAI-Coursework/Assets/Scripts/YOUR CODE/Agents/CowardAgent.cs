@@ -127,8 +127,10 @@ public class CowardAgent : MonoBehaviour
         }
         fleeBehaviour.enabled = true;
         
-       
-      
+
+
+        hasFled = true;
+
     }
 
     private void Wander()
@@ -140,8 +142,11 @@ public class CowardAgent : MonoBehaviour
         }
         wanderBehaviour.enabled = true;
 
+        if (allyAgent.lookAtBehaviour == null)
+        {
+            allyAgent.lookAtBehaviour.enabled = true;
+        }
 
-     
     }
 }
 

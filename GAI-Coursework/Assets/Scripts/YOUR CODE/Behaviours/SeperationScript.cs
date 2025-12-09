@@ -2,8 +2,6 @@ using UnityEngine;
 
 public class SeperationScript : SteeringBehaviour
 {
-
-
     // This script is for making sure the allies dont hide in each other
 
     public float seperationRadius = 4.0f;

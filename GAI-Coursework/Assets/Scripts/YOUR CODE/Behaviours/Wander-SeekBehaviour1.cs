@@ -49,7 +49,7 @@ public class WanderSeekBehaviour : SteeringBehaviour
 
         Vector3 target = wanderTarget + circleCenter;
 
-        Vector3 desiredVelocity = (target - steeringAgent.transform.position).normalized * SteeringAgent.MaxCurrentSpeed;
+        Vector3 weightVelocity = (target - steeringAgent.transform.position).normalized * SteeringAgent.MaxCurrentSpeed; //Wander desired velocity
 
 
 
@@ -58,7 +58,8 @@ public class WanderSeekBehaviour : SteeringBehaviour
 
 
         var nearestEnemy = AllySteeringAgent.nearestEnemyAgent;
-        var seekVelocity =( nearestEnemy.transform.position -steeringAgent.transform.position).normalized * SteeringAgent.MaxCurrentSpeed;
+
+        var seekVelocity =( nearestEnemy.transform.position -steeringAgent.transform.position).normalized * SteeringAgent.MaxCurrentSpeed; //Seek desired velocity
 
         if (nearestEnemy != null)
         {
@@ -67,15 +68,13 @@ public class WanderSeekBehaviour : SteeringBehaviour
             if (distance < 10.0f)
             {
                 seekWeight = 1.5f;
-                wanderWeight = 0.2f; //GO RIGHT TO TARGET seek = 1 since < 25
+                wanderWeight = 0.2f; //GO RIGHT TO TARGET 
                 
             }
             if (distance < 20.0f)
             {
                 seekWeight = 1.5f;
                 wanderWeight = 1.5f;
-
-             
 
             }
             if (distance < 25f)
@@ -97,9 +96,9 @@ public class WanderSeekBehaviour : SteeringBehaviour
         //  Weighted Sum 
 
         
-        Vector3 blendedVelocity = (wanderWeight * desiredVelocity) + (seekWeight * seekVelocity); // combine the behaviours together
+        Vector3 desiredVelocity = (wanderWeight * weightVelocity) + (seekWeight * seekVelocity); // combine the behaviours together
 
-        return blendedVelocity - steeringAgent.CurrentVelocity;
+        return desiredVelocity - steeringAgent.CurrentVelocity;
 
         
 

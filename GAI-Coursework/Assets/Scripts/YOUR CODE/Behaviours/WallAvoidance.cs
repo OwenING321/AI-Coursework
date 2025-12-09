@@ -24,13 +24,14 @@ public class WallAvoidance : SteeringBehaviour
     {
         allyAgent = steeringAgent as AllyAgent;
 
+        
 
         //Wall Avoidance
-        Vector3 seeFutherAhead = steeringAgent.transform.position + steeringAgent.CurrentVelocity.normalized * 1.25f; //look ahead in the direction of movement
+        Vector3 seeFutherAhead = steeringAgent.transform.position + steeringAgent.CurrentVelocity.normalized * 1.25f; //look ahead in the direction of movement (1.25 units ahead)
 
 
-        targetX = Mathf.FloorToInt(seeFutherAhead.x); //Convert world position to grid position
-        targetY = Mathf.RoundToInt(seeFutherAhead.y);
+        targetX = Mathf.FloorToInt(seeFutherAhead.x); //Convert world position to grid position (Mention struggles with RoundToInt) 
+        targetY = Mathf.FloorToInt(seeFutherAhead.y);
 
         
 
@@ -39,15 +40,15 @@ public class WallAvoidance : SteeringBehaviour
             Vector3 away = (steeringAgent.transform.position - seeFutherAhead).normalized; //Flee from the wall
 
             avoidVelocity = away * SteeringAgent.MaxCurrentSpeed;
-            steeringAgent.transform.up = away; //Faces away from wall so wander doesnt get stuck 
+            steeringAgent.transform.up = away; //Faces away from wall so wander doesnt get stuck (Mention Stuggles with how the agent faces)
 
             Vector3 steerAway = (avoidVelocity * avoidWeight)  - steeringAgent.CurrentVelocity;
             
 
-             allyAgent.WallHitCounter(); // Add to wall hit counter 
-              
-          
-          
+             allyAgent.WallHitCounter(); // Add to wall hit counter (Function in AllyAgent)
+
+
+
             return steerAway; // Return the desired velocity change
         }
 
