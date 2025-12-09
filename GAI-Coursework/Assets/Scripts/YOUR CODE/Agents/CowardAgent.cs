@@ -9,7 +9,7 @@ public class CowardAgent : MonoBehaviour
     private AllyAgent allyAgent;
     private FleeBehaviour fleeBehaviour;
     private WanderBehaviour wanderBehaviour;
-     private WanderSeekBehaviour wanderSeekBehaviour;
+   
       
     private bool hasFled = false;
     private float stateTimer = 5f;
@@ -29,7 +29,7 @@ public class CowardAgent : MonoBehaviour
         allyAgent = GetComponent<AllyAgent>();
         fleeBehaviour = GetComponent<FleeBehaviour>();
         wanderBehaviour = GetComponent<WanderBehaviour>();
-        wanderSeekBehaviour = GetComponent<WanderSeekBehaviour>();
+       
 
         wanderBehaviour.enabled = false;
         fleeBehaviour.enabled = false;
@@ -103,18 +103,18 @@ public class CowardAgent : MonoBehaviour
 
     private void DisableBehaviours()
     {
-        if (wanderSeekBehaviour != null) { wanderSeekBehaviour.enabled = false; }
+        if (allyAgent.wanderSeekBehaviour != null) { allyAgent.wanderSeekBehaviour.enabled = false; }
         if (fleeBehaviour != null) { fleeBehaviour.enabled = false; }
         if (wanderBehaviour != null) { wanderBehaviour.enabled = false; }
     }
 
     private void Search() { 
 
-        if (wanderSeekBehaviour == null)
+        if (allyAgent.wanderSeekBehaviour == null)
         {
-            wanderSeekBehaviour = gameObject.AddComponent<WanderSeekBehaviour>(); 
+            allyAgent.wanderSeekBehaviour = gameObject.AddComponent<WanderSeekBehaviour>(); 
         }
-        wanderSeekBehaviour.enabled = true;
+        allyAgent.wanderSeekBehaviour.enabled = true;
 
     }
 

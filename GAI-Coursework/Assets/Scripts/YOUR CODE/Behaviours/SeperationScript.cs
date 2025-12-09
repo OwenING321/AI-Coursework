@@ -16,14 +16,14 @@ public class SeperationScript : SteeringBehaviour
         foreach (var ally in GameData.Instance.allies) //goes through all allies
         {
            
-             Vector3 offset = (steeringAgent.transform.position - ally.transform.position); 
+             Vector3 offset = (steeringAgent.transform.position - ally.transform.position); //subtract this agent pos from ally pos to get a vector pointing away from ally
 
             float distance = offset.magnitude;
            
             if (distance < seperationRadius && distance > 0f)
             {
                 // Apply inverse-square weighting
-                seperationForce = offset.normalized / (distance * distance);
+                seperationForce += offset.normalized / (distance * distance); // 1/r^2 - Normalise the offset to get direction and divide by distance squared
             }
         }
 

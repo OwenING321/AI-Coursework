@@ -40,8 +40,6 @@ public class LeaderAgent : SteeringAgent
 
         foreach (var guard in guards)
         {
-
-
             AllyAgent ally = guard as AllyAgent;
 
             ally.isGuard = true;    //Setting this flag means even if the coward takes on ally states, it still is a guard at heart
@@ -58,14 +56,13 @@ public class LeaderAgent : SteeringAgent
 
         var cowards = GetFurthestAgents(transform.position, GameData.Instance.allies, Random.Range(2,3), this); //Get the 2-3 cowards
 
-        Debug.Log("Coward: " + cowards + " at position " + transform.position);
 
         foreach (var coward in cowards)
         {
 
             AllyAgent ally = coward as AllyAgent;
 
-            ally.isCoward = true; //Setting this flag means even if the coward takes on ally states, it still is a coward at heart
+            ally.isCoward = true; //Setting this flag means even if the coward takes on ally states, it still is a coward at heart 
             ally.currentState = AllyAgent.AllyState.COWARD;
 
 
@@ -85,7 +82,7 @@ public class LeaderAgent : SteeringAgent
        
         if (!hasAssignedGuards)
         {
-            Instance = this; // I want to access Leader globally (MAINLY FOR HIS POSITION)
+            Instance = this; // I want to access Leader globally
             AssignGuards();
             hasAssignedGuards = true;
 
@@ -146,7 +143,6 @@ public class LeaderAgent : SteeringAgent
     public static List<SteeringAgent> GetNearestAgents(Vector3 position, List<SteeringAgent> agents, int count, SteeringAgent thisAgent = null) 
     {
 
-     
         List<SteeringAgent> filteredAgents = new List<SteeringAgent>();
         List<SteeringAgent> nearestAgents = new List<SteeringAgent>();
 
@@ -154,14 +150,13 @@ public class LeaderAgent : SteeringAgent
 
         foreach (var agent in agents)
         {
-            if (agent.Health >= 0f && agent != thisAgent) //Check if closest agent isnt either dead and/or itself 
+            if (agent != thisAgent) //Check if closest agent isnt either dead and/or itself 
             {
                 filteredAgents.Add(agent); //add the agents that made it past the check into a list
                 
             }
 
-            filteredAgents.Sort((a, b) => ((a.transform.position - position).sqrMagnitude). // Compare 2 agents and calculate the distance to the leader
-            CompareTo((b.transform.position - position).sqrMagnitude));
+            filteredAgents.Sort((a, b) => ((a.transform.position - position).sqrMagnitude).CompareTo((b.transform.position - position).sqrMagnitude)); // Compare 2 agents and calculate the distance to the leader
 
         }
 
@@ -184,25 +179,25 @@ public class LeaderAgent : SteeringAgent
         List<SteeringAgent> filteredAgents = new List<SteeringAgent>();
         List<SteeringAgent> furthestAgents = new List<SteeringAgent>();
 
-        Debug.Log("Filtered agents");
 
         foreach (var agent in agents)
         {
-            if (agent.Health >= 0f && agent != thisAgent) //Check if furthest agent isnt either dead and/or itself 
+            if (agent != thisAgent) //Check if furthest agent isnt either dead and/or itself 
             {
                 filteredAgents.Add(agent); //add the agents that made it past the check into a list
 
             }
 
-            filteredAgents.Sort((a, b) => ((a.transform.position - position).sqrMagnitude). // Compare 2 agents and calculate the distance to the leader
-            CompareTo((b.transform.position - position).sqrMagnitude));
+            filteredAgents.Sort((a, b) => ((a.transform.position - position).sqrMagnitude).CompareTo((b.transform.position - position).sqrMagnitude)); // Compare 2 agents and calculate the distance to the leader
+            
 
         }
 
         for (int i = 0; i < Mathf.Min(count, filteredAgents.Count); i++) // Adds the last agents from the filitered list
         {
-            int index = filteredAgents.Count - 1 - i;
-            furthestAgents.Add(filteredAgents[index]); //add the furthest filitered agents to furhestAgents list
+            int backOfList = filteredAgents.Count - 1 - i; // Moves backwards through the list
+
+            furthestAgents.Add(filteredAgents[backOfList]); //add the furthest filitered agents to furhestAgents list
         }
 
         return furthestAgents;
