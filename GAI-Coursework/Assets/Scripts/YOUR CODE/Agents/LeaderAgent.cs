@@ -10,6 +10,7 @@ using UnityEngine;
 public class LeaderAgent : SteeringAgent
 { 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     private Attack.AttackType attackType = Attack.AttackType.AllyGun;
    private AllyAgent allyAgent;
       private Transform allyPosition;
@@ -146,7 +147,7 @@ public class LeaderAgent : SteeringAgent
         List<SteeringAgent> filteredAgents = new List<SteeringAgent>();
         List<SteeringAgent> nearestAgents = new List<SteeringAgent>();
 
-        Debug.Log("Filtered agents");
+       
 
         foreach (var agent in agents)
         {
@@ -182,7 +183,7 @@ public class LeaderAgent : SteeringAgent
 
         foreach (var agent in agents)
         {
-            if (agent != thisAgent) //Check if furthest agent isnt either dead and/or itself 
+            if (agent != thisAgent) //Check if furthest agent isnt  itself 
             {
                 filteredAgents.Add(agent); //add the agents that made it past the check into a list
 

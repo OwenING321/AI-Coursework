@@ -9,7 +9,6 @@ public class GuardAgent: MonoBehaviour
     private float distanceToShoot = 10f;
     private float distanceToLook = 15f;
 
-    public bool IsAimingEnemy { get; private set; }
 
     void Awake()
     {
@@ -25,7 +24,6 @@ public class GuardAgent: MonoBehaviour
 
         transform.up = directonToEnemy; // Look at enemy
 
-        IsAimingEnemy = false;
 
         if (allyAgent.nearestEnemyAgent == null) return;
 

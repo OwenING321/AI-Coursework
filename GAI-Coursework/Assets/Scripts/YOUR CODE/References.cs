@@ -16,12 +16,18 @@ Blending Steering Behaviors: https://slsdo.github.io/steering-behaviors/#:~:text
 
 Floor to int: https://docs.unity3d.com/6000.2/Documentation/ScriptReference/Mathf.FloorToInt.html used for converting world position to grid position (Accessed: 1st December 2025).
 
+Mathf.Rad2Deg https://stackoverflow.com/questions/59373421/converting-radians-to-degrees-with-c-sharp used for converting radians to degrees - was suggested to use by AI (Accessed: 27th November 2025).
+
 
 AI References:
 
+AI was used as an assistant in understanding and implementing certain parts of the code. Below are specific references to where AI was used:
 
-Separation script: 
+Separation script: https://copilot.microsoft.com   ' seperationForce += offset.normalized / (distance * distance); ' AI helped me to understand and included the "+=" as originally it was '=' which didnt work as well (Accessed: 25th November 2025).
 
-Random.insideUnitCircle: https://discussions.unity.com/t/help-with-random-insideunitcircle/872941 used for helping me understand how to use Random.insideUnitCircle (Accessed: 14th November 2025).
+Random.insideUnitCircle: https://copilot.microsoft.com  used for helping me understand how to use Random.insideUnitCircle (Accessed: 14th November 2025).
+
+AI StartCoroutine : https://chat.openai.com  Suggested using StartCoroutine for the return to search state after a delay (Accessed: 5th December 2025).
+
 
 */
